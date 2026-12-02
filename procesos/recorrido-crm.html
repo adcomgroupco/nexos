@@ -87,6 +87,9 @@ a{color:inherit;text-decoration:none}
 .doc h5{text-align:center;font-size:.72rem;margin-bottom:8px;color:#111}
 .doc .v{background:#fff3a8;border-bottom:1px solid #c9a800;padding:0 3px;font-weight:600}
 .doc .x{display:inline-block;width:13px;text-align:center;font-weight:800;background:#fff3a8}
+.rbtns{display:flex;flex-wrap:wrap;gap:8px}
+.rbtn{border:1.5px solid var(--crm-line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.72rem;font-weight:700;cursor:pointer;color:#334}
+.rbtn:hover{border-color:#0d7a4f}.rbtn.on{background:#0d7a4f;border-color:#0d7a4f;color:#fff}
 .zs{border:1px solid var(--crm-line);border-radius:8px;overflow:hidden;background:#e9edf2;box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .zs-bar{background:#1c3a5e;color:#fff;font-size:.66rem;padding:7px 10px}
 .zs-body{max-height:430px;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
@@ -153,6 +156,7 @@ const F=(l,v,hl)=>`<div class="f${hl?' hl':''}"><label>${l}</label><div>${v}</di
 const BP1=['1 Contacto inicial','1 Formalización y firma','1 Inmueble recibido','1 Vinculado','2 Sondeo','2 Filtro jurídico','2 Visita agendada','2 Ficha levantada','3 Publicado','3 Documentación completa','3 En negociación','4B Intención de arriendo','4B Estudio y póliza','4B Contrato firmado','4B Arrendado','5 Entrega programada','5 Inventario firmado','5 Entregado'];
 const bp=(cur)=>{const i=BP1.indexOf(cur);return `<div class="panel"><h4>Etapa Nexos (blueprint)</h4><div class="bp">${BP1.map((s,k)=>`<span class="${k<i?'done':k===i?'cur':''}">${s}</span>`).join('')}</div></div>`};
 const it=(ic,cls,t,s)=>`<div class="item"><span class="ic ${cls}">${ic}</span><div><b>${t}</b><small>${s}</small></div></div>`;
+window.pickR=(b,k)=>{const r=b.closest('.rsel');r.querySelectorAll('.rbtn').forEach(x=>x.classList.toggle('on',x===b));r.querySelectorAll('.rpan').forEach(p=>p.hidden=p.dataset.k!==k)};
 const opts=(title,rows)=>`<div class="panel"><h4>${title} · opciones</h4><div class="list">${rows.map(([l,d,on])=>`<div class="item${on?' sel':''}"><span class="ic ${on?'c-a':'c-g'}">${on?'✓':'○'}</span><div><b>${l}</b><small>${d}</small></div></div>`).join('')}</div></div>`;
 const toast=(t)=>`<div class="toast">🔔<div>${t}</div></div>`;
 const oppHead=(stage,btn)=>head('AP','Arriendo · Apto Chapinero Alto','Oportunidad · Propietaria: Carolina Ruiz (ejemplo) · Asesor: Andrés',`<span class="chip c-a">Prioridad A</span>`,btn);
@@ -179,12 +183,14 @@ const STEPS=[
  <tr class="tot"><td colspan="3">Total · A ≥ 70 · B 40‑69 · C &lt; 40</td><td class="pts">90 · A</td></tr></tbody></table></div>
  ${toast('<b>Nuevo prospecto prioridad A</b><br>Carolina Ruiz · Apartamento en Chapinero. Contactar hoy.')}`)},
 {ph:0,t:'El asesor llama, registra el resultado y califica',st:'ok',
- who:'El asesor llama dentro del tiempo de su prioridad (A: primera hora hábil · B: 4 horas · C: 24 horas), marca qué pasó en la llamada y escoge una de las cuatro calificaciones del N‑01. Carolina quedó Calificada.',
- crm:'Si no contestó, programa el siguiente intento (son 3). Si pidió recontacto, crea la tarea con la fecha. Calificado habilita Convertir; En seguimiento exige fecha de recontacto; Descartado exige causal.',
+ who:'El asesor llama dentro del tiempo de su prioridad (A: primera hora hábil · B: 4 horas · C: 24 horas) y marca qué pasó en la llamada. Pulse cada resultado para ver qué sigue.',
+ crm:'Según el resultado muestra el siguiente paso: calificar, programar el siguiente intento, corregir el dato o crear la tarea de recontacto.',
  s:()=>bar('Prospectos',head('CR','Carolina Ruiz (ejemplo)','Prospecto · Prioridad A · llamar en la primera hora hábil',`<span class="chip c-a">Prioridad A</span>`)+
- opts('Resultado de la llamada',[['Contactado','Habló con el asesor → pasa a calificación',1],['No contestó','Suma un intento y programa el siguiente'],['Número equivocado','Se revisa el dato o se descarta con causal'],['Pidió recontacto','"Llámeme más tarde" → tarea con la fecha que indicó']])+
- `<div class="panel"><h4>Si no contesta: tres intentos</h4><div class="list">${it('1','c-b','Primer intento · mismo día','Llamada en el horario que indicó')}${it('2','c-b','Segundo intento · día hábil siguiente','Llamada y WhatsApp en otra franja')}${it('3','c-b','Tercer intento · tercer día hábil','WhatsApp y correo; si no responde queda Ilocalizable')}</div></div>`+
- opts('Contactado',[['Calificado','Tiene necesidad concreta, está en zona y quiere avanzar → pasa a la fase 1',1],['En seguimiento','Hay interés pero el plazo supera tres meses → tarea de recontacto con fecha'],['Descartado','Fuera de zona, tipología no manejada o sin interés → se archiva con causal obligatoria'],['Ilocalizable','No respondió tras los tres intentos → se archiva y se reactiva si escribe']]))},
+ `<div class="rsel"><div class="panel"><h4>Resultado de la llamada</h4><div class="rbtns">${[['ct','Contactado'],['nc','No contestó'],['ne','Número equivocado'],['rc','Pidió recontacto']].map(([k,l],j)=>`<button class="rbtn${j?'':' on'}" onclick="pickR(this,'${k}')">${l}</button>`).join('')}</div></div>
+ <div class="rpan" data-k="ct">${opts('Contactado',[['Calificado','Tiene necesidad concreta, está en zona y quiere avanzar → pasa a la fase 1',1],['En seguimiento','Hay interés pero el plazo supera tres meses → fecha de recontacto obligatoria'],['Descartado','Fuera de zona, tipología no manejada o sin interés → causal obligatoria']])}</div>
+ <div class="rpan" data-k="nc" hidden><div class="panel"><h4>Si no contesta: tres intentos</h4><div class="list">${it('1','c-b','Primer intento · mismo día','Llamada en el horario que indicó')}${it('2','c-b','Segundo intento · día hábil siguiente','Llamada y WhatsApp en otra franja')}${it('3','c-b','Tercer intento · tercer día hábil','WhatsApp y correo')}${it('✕','c-g','Sin respuesta tras los tres: Ilocalizable','Se archiva y se reactiva si escribe')}</div></div></div>
+ <div class="rpan" data-k="ne" hidden><div class="panel"><h4>Número equivocado</h4><div class="list">${it('1','c-b','Busca otro dato','Correo o WhatsApp que dejó en el formulario')}${it('2','c-b','Si lo encuentra','Corrige el teléfono y vuelve a llamar')}${it('3','c-g','Si no hay cómo contactarlo','Se descarta con causal')}</div></div></div>
+ <div class="rpan" data-k="rc" hidden><div class="panel"><h4>Pidió recontacto</h4><div class="fields">${F('Fecha de recontacto','05/12/2026',1)}${F('Hora','10:00 a. m.',1)}${F('Nota','"Estoy en reunión, llámeme el viernes"')}</div></div>${toast('<b>Tarea creada</b><br>Llamar a Carolina Ruiz · 05/12/2026 10:00 a. m.')}</div></div>`)},
 {ph:0,t:'Calificado se convierte; no calificado se descarta con causal',st:'ok',
  who:'Con Carolina calificada, el asesor pulsa Convertir. Abajo, otro ejemplo: Jorge quiere arrendar una casa en una zona que Nexos no cubre y queda Descartado.',
  crm:'Convertir crea en un solo paso al Propietario, el Inmueble y la Oportunidad, ya conectados. Al descartar exige la causal; queda archivado y medible por causal.',
