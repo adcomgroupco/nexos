@@ -360,7 +360,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
     <div class="route">
       <div class="grp"><span class="grp-name">Captar</span>
         <a class="ph-card" href="#fase-0"><b>Fase 0</b><span>Generación y captación de leads</span><small>Prospectos</small></a>
-        <a class="ph-card" href="#fase-1"><b>Fase 1</b><span>Contacto inicial y formalización</span><small>Oportunidad</small></a>
+        <a class="ph-card" href="#fase-1"><b>Fase 1</b><span>Formalización y firma</span><small>Oportunidad</small></a>
       </div>
       <div class="grp"><span class="grp-name">Preparar</span>
         <a class="ph-card" href="#fase-2"><b>Fase 2</b><span>Pre‑comercialización</span><small>Oportunidad e Inmueble</small></a>
@@ -458,12 +458,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
 
 <!-- FASE 1 -->
 <section class="section-dark" id="fase-1">
-  <div class="lesson-head"><span class="lesson-n">Fase 1 · Oportunidad</span><h2>Contacto inicial, comunicación y formalización</h2>
+  <div class="lesson-head"><span class="lesson-n">Fase 1 · Oportunidad</span><h2>Formalización y firma</h2>
     <p>La vinculación se firma en el primer contacto, no después.</p>
     <div class="meta"><span>Responsable: <b>asesor comercial</b></span><span>Aprueba: <b>Gerencia Comercial</b></span></div></div>
   <div class="block">
     <div class="states"><span class="states-label">Pasos en el registro</span>
-      <span class="sn">Contacto inicial</span><span class="chev">→</span><span class="sn">Formalización · firma</span><span class="chev">→</span><span class="sn">Firmado: pasa solo a Sondeo (Fase 2)</span></div>
+      <span class="sn">Formalización y firma (con certificado de tradición)</span><span class="chev">→</span><span class="sn">Vinculación firmada: pasa a Sondeo (Fase 2)</span></div>
     <div class="signal-table-wrap"><table class="signal-table">
       <thead><tr><th>#</th><th>Actividad</th><th>Qué hace el CRM</th><th>Estado</th></tr></thead>
       <tbody>
@@ -493,8 +493,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
 <!-- FASE 2 -->
 <section class="section-light" id="fase-2">
   <div class="lesson-head"><span class="lesson-n">Fase 2 · Oportunidad e Inmueble</span><h2>Pre‑comercialización y levantamiento de información</h2>
-    <p>El filtro jurídico decide si el negocio sigue o se detiene. Ningún inmueble pasa a la fase 3 sin el informe del agente de IA y con el semáforo resuelto.</p>
-    <div class="meta"><span>Responsable: <b>asesor comercial, con el agente de IA en el filtro jurídico</b></span><span>Valida amarillos y rojos: <b>asesoría jurídica</b></span></div></div>
+    <p>El filtro jurídico decide si el negocio sigue o se detiene. Ningún inmueble pasa a la fase 3 sin el informe del certificado y con el semáforo resuelto.</p>
+    <div class="meta"><span>Responsable: <b>asesor comercial, con la función que lee el certificado en el filtro jurídico</b></span><span>Valida amarillos y rojos: <b>asesoría jurídica</b></span></div></div>
   <div class="block">
     <div class="states"><span class="states-label">Pasos en el registro</span>
       <span class="sn">Sondeo</span><span class="chev">→</span><span class="sn">Filtro jurídico</span><span class="chev">→</span><span class="sn">Visita agendada</span><span class="chev">→</span><span class="sn">Ficha levantada</span>
@@ -502,8 +502,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
     <div class="signal-table-wrap"><table class="signal-table">
       <thead><tr><th>#</th><th>Actividad</th><th>Qué hace el CRM</th><th>Estado</th></tr></thead>
       <tbody>
-        <tr><td class="n">1</td><td class="what">Sondeo inicial</td><td class="crm"><p>El formato de precalificación queda como campos del registro, para que las respuestas se guarden y se consulten.</p><div class="tools"><span class="tool">Ficha</span></div></td><td class="state"><div><span class="st-new">Por montar</span></div></td></tr>
-        <tr><td class="n">2</td><td class="what">Filtro jurídico obligatorio</td><td class="crm"><p>El propietario carga el certificado de tradición y libertad a la carpeta y el asesor confirma que es el correcto. El CRM lanza el agente con el prompt de venta o de arriendo, según la intención. El agente cruza el certificado con la tabla de gravámenes y con la ficha del inmueble, y deja su informe en PDF en la ficha: titularidad, gravámenes vigentes, semáforo y alertas.</p><div class="tools"><span class="tool">Carpeta</span><span class="tool">IA</span><span class="tool">Camino</span><span class="tool">Regla</span></div></td><td class="state"><div><span class="st-ok">En el CRM</span><small>Semáforo, hallazgos, camino y alertas</small><span class="st-new">Por montar</span><small>Función de IA que lee el certificado</small></div></td></tr>
+        <tr><td class="n">1</td><td class="what">Sondeo inicial</td><td class="crm"><p>El certificado ya llegó con la firma. El asesor llama con el formato de precalificación; las respuestas quedan como campos obligatorios del botón "Sondeo completado".</p><div class="tools"><span class="tool">Ficha</span></div></td><td class="state"><div><span class="st-ok">En el CRM</span><small>Campos del formato y botón Sondeo completado</small></div></td></tr>
+        <tr><td class="n">2</td><td class="what">Filtro jurídico obligatorio</td><td class="crm"><p>El certificado de tradición llega adjunto con la firma del corretaje (campo obligatorio en Zoho Sign) y el asesor confirma que es el correcto. Una función lo lee con el prompt de venta o de arriendo, según la intención, y lo cruza el certificado con la tabla de gravámenes y con la ficha del inmueble, y deja su informe en PDF en la ficha: titularidad, gravámenes vigentes, semáforo y alertas.</p><div class="tools"><span class="tool">Carpeta</span><span class="tool">IA</span><span class="tool">Camino</span><span class="tool">Regla</span></div></td><td class="state"><div><span class="st-ok">En el CRM</span><small>Semáforo, hallazgos, camino y alertas</small><span class="st-new">Por montar</span><small>Función de IA que lee el certificado</small></div></td></tr>
         <tr><td class="n">3</td><td class="what">Pre‑reunión virtual y visita</td><td class="crm"><p>La reunión queda en el calendario del asesor, sincronizado con su agenda. Sale el correo de agendamiento con fecha, hora, duración y asesor. El recordatorio deja confirmar o reagendar. Por WhatsApp salen confirmación, recordatorio y seguimiento.</p><div class="tools"><span class="tool">Canal</span><span class="tool">Plantilla</span><span class="tool">Regla</span></div></td><td class="state"><div><span class="st-ok">En el CRM</span><small>Plantilla de agendamiento y fecha de visita</small><span class="st-wip">En curso</span><small>WhatsApp: línea activa, Adcom la está parametrizando</small></div></td></tr>
         <tr><td class="n">4</td><td class="what">Levantamiento de información</td><td class="crm"><p>El asesor diligencia la ficha técnica en el Inmueble según su tipología.</p><div class="tools"><span class="tool">Ficha</span></div></td><td class="state"><div><span class="st-ok">En el CRM</span><small>Ficha técnica en Inmuebles</small></div></td></tr>
       </tbody></table></div>
@@ -790,7 +790,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
       <tbody>
         <tr><td class="n">0</td><td><b>Lead sin gestionar</b></td><td>Vence el plazo de su prioridad (1 h, 4 h o 24 h hábiles); a las 24 h escala</td><td>Asesor; a las 24 h, Director Comercial</td><td class="muted">Prioridad y hora de creación</td></tr>
         <tr><td class="n">1</td><td><b>Documento de vinculación sin firmar</b></td><td>Enviado a firma y sin firmar</td><td>Asesor comercial</td><td class="muted">Estado del envío a firma</td></tr>
-        <tr><td class="n">2</td><td><b>Semáforo amarillo o rojo del certificado</b></td><td>El agente de IA detecta gravámenes</td><td>Asesor, Gerencia Comercial y asesoría jurídica</td><td class="muted">Campo semáforo jurídico</td></tr>
+        <tr><td class="n">2</td><td><b>Semáforo amarillo o rojo del certificado</b></td><td>La revisión del certificado detecta gravámenes</td><td>Asesor, Gerencia Comercial y asesoría jurídica</td><td class="muted">Campo semáforo jurídico</td></tr>
         <tr><td class="n">3</td><td><b>Documentación incompleta</b></td><td>Falta un documento obligatorio del checklist</td><td>Asesor comercial</td><td class="muted">Porcentaje de cumplimiento</td></tr>
         <tr><td class="n">3</td><td><b>Oferta de administración sin respuesta</b></td><td>5 días hábiles sin respuesta</td><td>Asesor comercial</td><td class="muted">Fecha de envío de la oferta</td></tr>
         <tr><td class="n">4</td><td><b>Firma electrónica pendiente</b></td><td>Enviado, visto o sin firmar; se repite cada 24 horas</td><td>Asesor; al tercer recordatorio, Director Comercial</td><td class="muted">Estado del envío a firma</td></tr>
