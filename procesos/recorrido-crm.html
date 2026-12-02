@@ -226,7 +226,7 @@ const STEPS=[
  <div class="list">${it('✓','c-a','Estado de la firma: Firmado','Campo de la oportunidad')}${it('📄','c-a','Acuerdo firmado.pdf','Adjunto en la oportunidad')}${it('📁','c-g','Carpeta del inmueble<span class="tagx">Falta conexión WorkDrive</span>','Se crea sola cuando esté la conexión')}</div></div>`)},
 {ph:2,t:'Sondeo y filtro jurídico',st:'ok',
  who:'Desde Vinculado, el asesor pulsa "Iniciar sondeo": llama a la propietaria con el formato de sondeo y llena los datos. Luego carga el certificado de tradición y marca el semáforo. Pulse 1 y 2.',
- crm:'Sondeo: guarda los datos del inmueble. Filtro jurídico: verde sigue a visita; amarillo crea la tarea de subsanación; rojo suspende y crea la tarea del concepto del abogado.',
+ crm:'Sondeo: guarda los datos del inmueble. Filtro jurídico: verde pasa a 2 Visita agendada; amarillo pasa a 2 En espera subsanación y crea la tarea; rojo pasa a 2 Suspendido saneamiento y crea la tarea del concepto del abogado. Al resolverse vuelve a Filtro jurídico.',
  s:()=>bar('Oportunidades',oppHead('2 Sondeo')+
  `<div class="rsel"><div class="panel"><div class="rbtns"><button class="rbtn on" onclick="pickR(this,'s1')">1 · Sondeo</button><button class="rbtn" onclick="pickR(this,'s2')">2 · Filtro jurídico</button></div></div>
  <div class="rpan" data-k="s1">${bp('2 Sondeo')}<div class="cols"><div class="panel" style="margin:0"><h4>Datos del inmueble · se guardan en Inmuebles</h4><div class="fields">${F('Área','78 m²')}${F('Alcobas / baños','3 / 2')}${F('Estrato','4')}${F('Valor administración','$ 350.000')}${F('Matrícula','50C‑0000000')}${F('Parqueadero','1')}</div></div>
@@ -236,23 +236,28 @@ const STEPS=[
  <div class="list">${it('!','c-y','Tarea: subsanación','Asignada al asesor · vence en 5 días')}${toast('<b>Semáforo amarillo</b><br>Se creó la tarea de subsanación.')}</div></div></div></div>`)},
 {ph:3,t:'Visita, ficha técnica y publicación',st:'ok',
  who:'El asesor visita, toma fotos y llena la ficha técnica.',
- crm:'El asesor avanza con los botones del blueprint: "Ficha técnica levantada" y luego "Publicar inmueble". La ficha queda en el módulo Inmuebles.',
+ crm:'Con el semáforo verde la oportunidad queda en 2 Visita agendada. Después el asesor pulsa "Ficha técnica levantada" (2 Ficha levantada) y "Publicar inmueble" (3 Publicado). La ficha queda en el módulo Inmuebles.',
  s:()=>bar('Inmuebles',head('🏠','Apto Chapinero Alto','Inmueble · Propietaria: Carolina Ruiz',`<span class="chip c-b">Publicado</span>`)+
  `<div class="cols"><div class="panel"><h4>Ficha técnica</h4><div class="fields">${F('Tipología N‑01','Apartamento')}${F('Área','78 m²')}${F('Habitaciones','3')}${F('Parqueadero','1')}${F('Canon esperado','$ 2.800.000')}${F('Matrícula','50C‑0000000')}</div></div>
  <div class="panel">${bp('3 Publicado').replace('<div class="panel">','<div>')}</div></div>`)},
-{ph:4,t:'Aparece un arrendatario: estudio y póliza',st:'ok',
- who:'El asesor registra al interesado y envía la solicitud a la aseguradora.',
- crm:'Con el botón "Ruta B - Interesado en arriendo" la oportunidad sigue la ruta de arriendo y guarda los datos del arrendatario y de la póliza.',
- s:()=>bar('Oportunidades',oppHead('4B Estudio y póliza')+bp('4B Estudio y póliza')+
- `<div class="panel"><h4>Arrendatario</h4><div class="fields">${F('Arrendatario','Juan Pérez (ejemplo)')}${F('Estado del estudio','<span class="chip c-a">Póliza aprobada</span>',1)}${F('Canon pactado','$ 2.700.000')}${F('Fecha de inicio','15/01/2027')}</div></div>`)},
+{ph:3,t:'Documentos, negociación y estudio del arrendatario',st:'ok',
+ who:'El asesor completa los documentos del propietario, negocia con el interesado y envía al arrendatario a estudio. Pulse 1, 2 y 3. Este ejemplo sigue la ruta de arriendo (4B).',
+ crm:'Cada paso es un botón del blueprint: "Documentación completa" → "Iniciar negociación" → "Ruta B - Interesado en arriendo" → "Enviar a estudio". Guarda la carta de intención, la aseguradora, el resultado del estudio y la póliza.',
+ s:()=>bar('Oportunidades',oppHead('3 Documentación completa')+
+ `<div class="rsel"><div class="panel"><div class="rbtns"><button class="rbtn on" onclick="pickR(this,'d1')">1 · Documentación completa</button><button class="rbtn" onclick="pickR(this,'d2')">2 · Negociación</button><button class="rbtn" onclick="pickR(this,'d3')">3 · Estudio y póliza</button></div></div>
+ <div class="rpan" data-k="d1">${bp('3 Documentación completa')}<div class="cols"><div class="panel" style="margin:0"><h4>Documentos del propietario</h4><div class="list">${it('✓','c-a','Certificado de tradición','No mayor a 30 días')}${it('✓','c-a','Escritura','')}${it('✓','c-a','Predial y paz y salvo de administración','')}${it('✓','c-a','Cédula o RUT','')}</div></div>
+ <div class="panel" style="margin:0"><h4>En la oportunidad</h4><div class="fields" style="grid-template-columns:1fr">${F('Cumplimiento documental','Completo',1)}</div><small style="color:#667">Cuáles son obligatorios por operación: lo confirma Nexos</small></div></div></div>
+ <div class="rpan" data-k="d2" hidden>${bp('4B Intención de arriendo')}<div class="cols"><div class="panel" style="margin:0"><h4>Negociación</h4><div class="fields">${F('Interesado','Juan Pérez (ejemplo)')}${F('Carta de intención','Recibida',1)}${F('Canon ofrecido','$ 2.700.000')}</div></div>
+ <div class="list">${it('B','c-b','Ruta B · arriendo','Intención de arriendo → Estudio y póliza → Contrato firmado → Arrendado')}${it('A','c-g','Ruta A · venta','Intención de compra → Documentos de las partes → Paquete informativo → Promesa firmada → Escrituración → Vendido')}</div></div></div>
+ <div class="rpan" data-k="d3" hidden>${bp('4B Estudio y póliza')}<div class="panel"><h4>Estudio del arrendatario</h4><div class="fields">${F('Arrendatario','Juan Pérez<span class="tagx">Falta el campo en la oportunidad</span>')}${F('Aseguradora','Aseguradora (ejemplo)')}${F('Resultado del estudio','<span class="chip c-a">Aprobado</span>',1)}${F('Número de póliza','0000000')}</div></div></div></div>`)},
 {ph:4,t:'Contrato firmado: el Contrato se crea solo',st:'ok',
- who:'El asesor pulsa "Póliza aprobada y contrato firmado" y luego llena las fechas de inicio y fin del contrato.',
- crm:'Crea el registro en Contratos, conectado al inmueble, la propietaria, el arrendatario y la oportunidad, y deja una nota. No lo duplica. Con la fecha de fin quedan programadas las alertas de 60, 30, 20 y 15 días.',
+ who:'El asesor pulsa "Póliza aprobada y contrato firmado" (4B Contrato firmado), llena las fechas de inicio y fin del contrato y luego pulsa "Marcar arrendado" (4B Arrendado).',
+ crm:'Al quedar en Contrato firmado crea el registro en Contratos, conectado al inmueble, la propietaria y la oportunidad, y deja una nota. El arrendatario lo escoge el asesor en el Contrato. No lo duplica. Con la fecha de fin quedan programadas las alertas de 60, 30, 20 y 15 días.',
  s:()=>bar('Contratos',head('📑','Contrato · Arriendo Apto Chapinero Alto','Contrato · creado automáticamente',`<span class="chip c-a">Vigente</span>`)+
- `<div class="cols"><div class="panel"><h4>Contrato</h4><div class="fields">${F('Inmueble','Apto Chapinero Alto',1)}${F('Propietario','Carolina Ruiz',1)}${F('Arrendatario','Juan Pérez',1)}${F('Oportunidad','Arriendo · Apto Chapinero Alto',1)}${F('Fecha de inicio','15/01/2027 · la llena el asesor')}${F('Fecha de fin','14/01/2028 · la llena el asesor')}</div></div>
+ `<div class="cols"><div class="panel"><h4>Contrato</h4><div class="fields">${F('Inmueble','Apto Chapinero Alto',1)}${F('Propietario','Carolina Ruiz',1)}${F('Arrendatario','Juan Pérez · lo escoge el asesor')}${F('Oportunidad','Arriendo · Apto Chapinero Alto',1)}${F('Fecha de inicio','15/01/2027 · la llena el asesor')}${F('Fecha de fin','14/01/2028 · la llena el asesor')}</div></div>
  <div class="list">${it('🗒','c-g','Nota en la oportunidad','"Contrato creado automáticamente"')}${it('⏰','c-b','Alertas programadas','60, 30, 20 y 15 días antes del fin')}</div></div>`)},
 {ph:5,t:'Entrega del inmueble',st:'ok',
- who:'El asesor hace la entrega y pulsa "Inventario firmado" y "Entrega formal".',
+ who:'El asesor pulsa "Programar entrega - arriendo" (5 Entrega programada), hace la entrega y pulsa "Inventario firmado" y "Entrega formal" (5 Entregado).',
  crm:'La oportunidad queda Entregada y empieza la administración. Los mensajes de bienvenida están redactados; falta activar su envío.',
  s:()=>bar('Oportunidades',oppHead('5 Entregado')+bp('5 Entregado')+
  `<div class="list">${it('✓','c-a','Inventario firmado','Adjunto en la oportunidad')}${it('💬','c-b','Bienvenida a la administración<span class="tagx">WhatsApp en configuración</span>','Correo: texto listo, falta activar el envío')}</div>`)},
@@ -260,12 +265,12 @@ const STEPS=[
  who:'La Directora Administrativa revisa los soportes y cierra el ciclo.',
  crm:'Si pasa la fecha límite sin pago registrado, crea la tarea de mora. El botón "Cerrar ciclo" revisa los soportes, calcula la comisión (9 % + IVA), envía la liquidación al propietario y deja nota.',
  s:()=>bar('Ciclos de pago',head('$','Ciclo enero 2027 · Apto Chapinero Alto','Ciclo de pago',`<span class="chip c-y">En revisión</span>`,`<button class="btn primary">Cerrar ciclo</button>`)+
- `<div class="cols"><div class="panel"><h4>Soportes del mes</h4><div class="list">${it('✓','c-a','Pago del canon','$ 2.700.000')}${it('✓','c-a','Administración','Pagada')}${it('✓','c-a','Servicios','Al día')}${it('…','c-g','Póliza','Pendiente')}</div></div>
+ `<div class="cols"><div class="panel"><h4>Soportes del mes</h4><div class="list">${it('✓','c-a','Pago del canon','$ 2.700.000')}${it('✓','c-a','Administración','Pagada')}${it('✓','c-a','Servicios','Al día')}${it('…','c-g','Póliza','Pendiente')}</div><small style="color:#667">Daños o reparaciones del mes se registran en el módulo Daños y siniestros.</small></div>
  <div class="panel"><h4>Liquidación al propietario</h4><div class="fields" style="grid-template-columns:1fr">${F('Canon','$ 2.700.000')}${F('Comisión 9 % + IVA','− $ 289.170')}${F('A girar','$ 2.410.830',1)}</div></div></div>`)},
 {ph:7,t:'Renovación o terminación',st:'ok',
- who:'El asesor recibe las tareas en la fecha justa.',
+ who:'El asesor recibe las tareas en la fecha justa. Si el arrendatario avisa que se va, registra el preaviso en el Contrato y avanza con los botones de la Fase 7.',
  crm:'A 60 días del fin crea la tarea de preparar la carta de incremento; si hay terminación, a 30, 20 y 15 días crea las tareas de visita, verificación y acuerdos de entrega.',
- s:()=>bar('Tareas',`<div class="panel"><h4>Tareas automáticas del contrato</h4><div class="list">${it('60','c-b','Preparar carta de incremento del canon','16/11/2027 · Asesor')}${it('30','c-y','Solicitar visita de pre‑entrega','15/12/2027 · si hay terminación')}${it('20','c-y','Visita de verificación','25/12/2027')}${it('15','c-y','Carta de acuerdos y fecha de entrega','30/12/2027')}</div></div>`+toast('<b>Faltan 60 días</b> para el fin del contrato de Apto Chapinero Alto.'))}
+ s:()=>bar('Contratos',`<div class="panel"><h4>Estado del contrato (blueprint Fase 7)</h4><div class="bp">${['Activo','Preaviso recibido','Terminación confirmada','Visita de pre‑entrega','Acuerdos enviados','Restituido','Liquidado y cerrado'].map((x,k)=>`<span class="${k<1?'done':k===1?'cur':''}">${x}</span>`).join('')}</div><small style="color:#667">Si no hay preaviso, el contrato sigue Activo y se renueva con la carta de incremento.</small></div><div class="panel"><h4>Tareas automáticas del contrato</h4><div class="list">${it('60','c-b','Preparar carta de incremento del canon','16/11/2027 · Asesor')}${it('30','c-y','Solicitar visita de pre‑entrega','15/12/2027 · si hay terminación')}${it('20','c-y','Visita de verificación','25/12/2027')}${it('15','c-y','Carta de acuerdos y fecha de entrega','30/12/2027')}</div></div>`+toast('<b>Faltan 60 días</b> para el fin del contrato de Apto Chapinero Alto.'))}
 ];
 const N='Nexos',A='Adcom';
 const MAIL='📧 Correo',WA='💬 WhatsApp',CRMN='🔔 Aviso en el CRM',CALL='📞 Llamada';
@@ -294,11 +299,11 @@ const PEND=[
  {d:['Etapa Vinculado en el blueprint','Campo Estado de la firma en la oportunidad','Recordatorios de firma de Zoho Sign'],f:[['Que el PDF firmado vuelva solo a la oportunidad y la etapa pase sola a Vinculado',A],['Correo con el PDF firmado una hora después de la firma',A],['Carpeta automática del inmueble: falta crear la conexión con WorkDrive',A]]},
  {d:['Etapas Sondeo y Filtro jurídico con sus botones','Datos técnicos del inmueble (área, alcobas, baños, estrato, administración, matrícula)','Semáforo verde, amarillo y rojo','Tareas de subsanación y de concepto del abogado'],f:[['Campos del sondeo que faltan: motivo, plazo, deuda o hipoteca, precio esperado',A],['Correo o usuario de la asesoría jurídica',N],['Decidir si la IA lee el certificado de tradición',N]]},
  {d:['Campos de la ficha técnica','Etapas de visita y publicación'],f:[['Qué documentos son obligatorios por operación',N]]},
- {d:['Ruta B de arriendo con sus etapas','Campos del arrendatario y la póliza'],f:[['Contrato de arrendamiento de vivienda sin datos de terceros',N],['Arrendamiento comercial: ¿uno o dos deudores solidarios?',N]]},
- {d:['Creación automática del Contrato al firmarse','No se duplica si se guarda otra vez'],f:[['Prueba con una oportunidad real',A]]},
+ {d:['Etapas Documentación completa, En negociación, Intención de arriendo y Estudio y póliza','Ruta A de venta con sus etapas','Campos Cumplimiento documental, Carta de intención, Aseguradora, Resultado del estudio y Número de póliza'],f:[['Campo Arrendatario en la oportunidad (hoy no existe)',A],['Qué documentos son obligatorios por operación',N],['Contrato de arrendamiento de vivienda sin datos de terceros',N],['Arrendamiento comercial: ¿uno o dos deudores solidarios?',N]]},
+ {d:['Creación automática del Contrato al firmarse','No se duplica si se guarda otra vez','Etapa 4B Arrendado'],f:[['Que el Contrato traiga solo al arrendatario (necesita el campo en la oportunidad)',A],['Prueba con una oportunidad real',A]]},
  {d:['Etapas de entrega e inventario','Plantilla del correo de bienvenida a la administración'],f:[['Activar el envío automático del correo de bienvenida',A],['WhatsApp de bienvenida',A],['Textos de bienvenida al arrendatario y carta a la administración del edificio',N]]},
  {d:['Módulo Ciclos de pago con fórmulas','Tarea de mora al día siguiente del límite','Botón Cerrar ciclo: revisa soportes y envía la liquidación'],f:[['Crear solo el ciclo de cada mes',A],['Recordatorio de pago al arrendatario',A],['Plazo de pago: ¿2 o 5 días hábiles? y fecha de corte',N],['Usuario para la Directora Administrativa',N]]},
- {d:['Tareas automáticas a 60, 30, 20 y 15 días'],f:[['Cuatro cartas de incremento sin administración (llegaron vacías)',N],['Textos de penalidad por preaviso y de cierre al arrendatario',N]]}
+ {d:['Tareas automáticas a 60, 30, 20 y 15 días','Blueprint de la Fase 7 en Contratos: del preaviso a la liquidación'],f:[['Cuatro cartas de incremento sin administración (llegaron vacías)',N],['Textos de penalidad por preaviso y de cierre al arrendatario',N]]}
 ];
 let i=0,timer=null;
 const $=id=>document.getElementById(id);
