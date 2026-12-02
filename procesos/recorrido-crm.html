@@ -87,6 +87,13 @@ a{color:inherit;text-decoration:none}
 .doc h5{text-align:center;font-size:.72rem;margin-bottom:8px;color:#111}
 .doc .v{background:#fff3a8;border-bottom:1px solid #c9a800;padding:0 3px;font-weight:600}
 .doc .x{display:inline-block;width:13px;text-align:center;font-weight:800;background:#fff3a8}
+.zs{border:1px solid var(--crm-line);border-radius:8px;overflow:hidden;background:#e9edf2;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.zs-bar{background:#1c3a5e;color:#fff;font-size:.66rem;padding:7px 10px}
+.zs-body{max-height:430px;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
+.zs-body img{width:100%;display:block;border:1px solid #cfd6df;background:#fff}
+.zs-sep{text-align:center;font-size:.6rem;color:#667}
+.zs-leg{font-size:.6rem;color:#445;padding:6px 10px;background:#fff;border-top:1px solid var(--crm-line)}
+.lg{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin:0 4px 0 8px}.lg.y{background:#f6e38a}.lg.g{background:#bfe0c3}
 .sign{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .sign div{border:1.5px dashed #9bb7e6;border-radius:6px;padding:7px;font-size:.6rem;color:#1f4f99;background:#f3f7ff}
 .sign div.ok{border-style:solid;border-color:#0d7a4f;background:#e9f7ef;color:#0d7a4f}
@@ -187,11 +194,15 @@ const STEPS=[
  <div class="cols"><div class="panel"><h4>Calificación · Jorge Díaz (ejemplo no calificado)</h4><div class="fields">${F('Calificación','Descartado<span class="chip c-r" style="margin-left:6px">Descartado</span>',1)}${F('Causal de descarte','Fuera de zona<span class="tagx">Obligatoria</span>',1)}${F('Nota','Casa en municipio fuera de cobertura')}</div></div>
  ${opts('Causales de descarte (N‑01)',[['Fuera de zona','La zona no está en la cobertura de Nexos',1],['Tipología no manejada','Tipo de inmueble que Nexos no trabaja'],['Sin interés','No quiere avanzar por ahora']]).replace('<div class="panel">','<div class="panel" style="margin:0">')}</div>`)},
 {ph:1,t:'Vinculación: el contrato de corretaje sale lleno',st:'wip',
- who:'El asesor pulsa "Enviar vinculación a firma". No descarga ni llena el documento.',
- crm:'Arma el contrato con los datos de la ficha (nombre, cédula, dirección, matrícula, tipo de inmueble marcado con X) y lo envía por Zoho Sign al asesor, la propietaria y Nexos, en ese orden.',
+ who:'El asesor revisa que la ficha esté completa y pulsa "Enviar vinculación a firma". No descarga ni llena el documento.',
+ crm:'Si falta un dato obligatorio, no envía y dice cuál falta. Con todo completo, llena el contrato con los datos de la ficha y lo envía por Zoho Sign a cada firmante, en orden.',
  s:()=>bar('Oportunidades',oppHead('1 Contacto inicial',`<button class="btn primary pulse">Enviar vinculación a firma</button><span class="tagx">Envío con un clic: en montaje</span>`)+
- `<div class="doc"><h5>ACUERDO DE CORRETAJE INMOBILIARIO</h5>En la ciudad de Bogotá, a los <span class="v">2</span> días del mes de <span class="v">diciembre</span> de 2026 … y de la otra parte <span class="v">CAROLINA RUIZ</span>, identificada con C.C. <span class="v">00.000.000</span>, domiciliada en <span class="v">Bogotá</span>, … para venta ( ), para arrendamiento (<span class="x">X</span>) del inmueble ubicado en <span class="v">Cra 0 # 00‑00 Apto 000</span>, matrícula inmobiliaria No. <span class="v">50C‑0000000</span> …<br><br><b>3. TIPO DE INMUEBLE:</b> Residencial: Casa ( ), Apto (<span class="x">X</span>), Aparta‑estudio ( ) …
- <div class="sign"><div>✍ Asesor<br>pendiente</div><div>✍ Propietaria<br>pendiente</div><div>✍ Nexos<br>pendiente</div></div></div>`)},
+ `<div class="cols"><div class="zs"><div class="zs-bar"><b>Zoho Sign</b> · Acuerdo de corretaje inmobiliario · vista previa con datos de ejemplo</div><div class="zs-body"><img src="img/corretaje-p1.png" alt="Página 1 del acuerdo de corretaje lleno con datos de ejemplo"><div class="zs-sep">… páginas 2 a 4 …</div><img src="img/corretaje-firmas.png" alt="Hoja de firmas del acuerdo de corretaje"></div><div class="zs-leg"><span class="lg y"></span>Lo llena el CRM <span class="lg g"></span>Firma de cada parte</div></div>
+ <div class="panel" style="margin:0"><h4>Obligatorios para enviar a firma</h4><div class="list">${[
+  ['Nombre completo del propietario','Propietario'],['Cédula o NIT','Propietario'],['Ciudad de domicilio','Propietario'],['Correo del propietario (ahí le llega para firmar)','Propietario'],
+  ['Venta o arriendo','Oportunidad'],['Dirección del inmueble','Inmueble'],['Folio de matrícula inmobiliaria','Inmueble'],['Tipo de inmueble (marca la X)','Inmueble'],
+  ['Nombre, cédula y correo del asesor','Usuario del CRM']].map(([t,d])=>it('✓','c-a',t,'Sale de: '+d)).join('')}
+  ${it('○','c-g','Opcionales: CHIP, matrícula de garaje y de depósito','Si están vacíos, sale "No aplica"')}${it('⚙','c-b','Fecha del contrato','La pone el CRM el día del envío')}</div></div></div>`)},
 {ph:1,t:'Firmado: el inmueble queda vinculado',st:'wip',
  who:'Cada parte firma desde su correo o celular.',
  crm:'Guarda el PDF firmado en la oportunidad, avanza la etapa y recuerda cada 24 horas a quien no ha firmado.',
@@ -243,7 +254,7 @@ const PEND=[
  {d:['Regla de puntaje del anexo 0.2','Prioridad A, B o C automática','Alerta al asesor'],f:[['Lista de zonas de cobertura (hoy el asesor marca Sí o No a mano)',N],['Puntaje de cada zona (ej. centro 20, norte 15, sur 5)',N],['Qué tipos de inmueble son del portafolio (hoy suma cualquier tipo)',N]]},
  {d:['Campo Resultado de la llamada con sus cuatro opciones','Contador de intentos del asesor','Las cuatro calificaciones del N‑01'],f:[['Tarea automática para el siguiente intento y para el recontacto',A],['WhatsApp del segundo y tercer intento',A]]},
  {d:['Conversión a Propietario, Inmueble y Oportunidad','Causales de descarte del N‑01','Descartado no se guarda sin causal; En seguimiento no se guarda sin fecha de recontacto'],f:[['Prueba con un prospecto real',A],['¿Quieren agregar causales? (ej. ya lo arrendó o vendió con otro, precio fuera de mercado)',N]]},
- {d:['Plantillas de corretaje en Zoho Sign con datos y firmas'],f:[['Envío a firma con un clic desde la oportunidad',A],['Visto bueno de textos y firmantes de cada plantilla',N]]},
+ {d:['Plantillas de corretaje en Zoho Sign con los campos que llena el CRM y las tres firmas'],f:[['Envío a firma con un clic, revisando antes los datos obligatorios',A],['¿El asesor debe firmar o basta con que revise y envíe? (el contrato hoy trae su línea de firma)',N],['Nombre y correo del gerente comercial que firma por Nexos',N],['Visto bueno de textos y firmantes de cada plantilla',N]]},
  {d:['Avance de etapa en el blueprint','Recordatorios de firma de Zoho Sign'],f:[['Que el PDF firmado vuelva solo a la oportunidad',A],['Carpeta automática del inmueble: falta crear la conexión con WorkDrive',A]]},
  {d:['Semáforo verde, amarillo y rojo','Tareas de subsanación y de concepto del abogado'],f:[['Correo o usuario de la asesoría jurídica',N],['Decidir si la IA lee el certificado de tradición',N]]},
  {d:['Campos de la ficha técnica','Etapas de visita y publicación'],f:[['Qué documentos son obligatorios por operación',N]]},
