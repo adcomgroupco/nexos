@@ -98,6 +98,14 @@ a{color:inherit;text-decoration:none}
 .box p{font-size:.86rem;color:#e6e6e6;line-height:1.5}
 .box.crm-does{border-color:var(--yellow)}
 .box.crm-does h5{color:var(--yellow)}
+.box ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.8rem;color:#e6e6e6}
+.box.done{border-color:rgba(13,122,79,.7)}.box.done h5{color:#5fd39c}
+.box.done li::before{content:'✔ ';color:#5fd39c}
+.box.miss{border-color:rgba(255,166,64,.7)}.box.miss h5{color:#ffb35c}
+.who{display:inline-block;font-size:.6rem;font-weight:800;border-radius:999px;padding:2px 8px;margin-right:6px;vertical-align:1px}
+.who.n{background:#fdebd3;color:#9a5200}.who.a{background:#e1ecfb;color:#1f4f99}
+.tagx{display:inline-block;font-size:.58rem;font-weight:700;background:#fdebd3;color:#9a5200;border-radius:999px;padding:1px 7px;margin-left:4px}
+.side{max-height:calc(100vh - 210px);overflow-y:auto;padding-right:4px}
 .st{align-self:flex-start;font-size:.66rem;font-weight:800;border-radius:999px;padding:5px 11px}
 .st.ok{background:var(--ok-soft);color:var(--ok)}.st.wip{background:var(--wip-soft);color:var(--wip)}.st.need{background:var(--need-soft);color:var(--need)}
 /* controls */
@@ -145,15 +153,15 @@ const STEPS=[
  who:'La propietaria deja sus datos en el formulario de la página o en un anuncio de Meta. Nadie digita nada.',
  crm:'Crea el Prospecto, revisa por móvil y correo que no exista ya (si existe, completa la ficha vieja) y lanza la llamada de bienvenida con IA.',
  s:()=>bar('Prospectos',head('CR','Carolina Ruiz (ejemplo)','Prospecto · creado hace 1 min · Fuente: Formulario web',`<span class="chip c-g">Nuevo</span>`)+
- `<div class="cols"><div class="panel"><h4>Datos del prospecto</h4><div class="fields">${F('Móvil','300 000 0000')}${F('Correo','carolina@ejemplo.com')}${F('Intención','Arrendar')}${F('Tipo de inmueble','Apartamento')}${F('Zona','Chapinero · en cobertura')}${F('Plazo','Tres meses o menos')}</div></div>
+ `<div class="cols"><div class="panel"><h4>Datos del prospecto</h4><div class="fields">${F('Móvil','300 000 0000')}${F('Correo','carolina@ejemplo.com')}${F('Intención','Arrendar')}${F('Tipo de inmueble','Apartamento')}${F('Zona en cobertura','Sí (Chapinero)<span class="tagx">Falta lista de zonas</span>')}${F('Plazo','Tres meses o menos')}</div></div>
  <div class="list">${it('✓','c-a','Sin duplicados','Móvil y correo no existían')}${it('☎','c-b','Llamada IA programada','Se dispara al crear el prospecto')}</div></div>`)},
 {ph:0,t:'El CRM le pone puntaje y prioridad',st:'ok',
  who:'Nada. El asesor solo recibe el aviso.',
  crm:'Revisa cada respuesta del prospecto contra la regla del anexo 0.2 y suma los puntos. Con 70 o más es prioridad A y avisa al asesor de inmediato. Por confirmar con Nexos: la lista de zonas de cobertura (y si quieren puntos distintos por zona) y qué tipos de inmueble son del portafolio.',
  s:()=>bar('Prospectos',head('CR','Carolina Ruiz (ejemplo)','Prospecto · Puntaje 90',`<span class="chip c-a">Prioridad A</span>`)+
  `<div class="panel"><h4>Cómo se calculó el puntaje</h4><table class="sc"><thead><tr><th>Variable</th><th>Respondió</th><th>Opciones y puntos</th><th>Suma</th></tr></thead><tbody>
- ${[['Tipo de inmueble','Apartamento',[['Del portafolio',20,1],['Fuera del portafolio',0]],20,'Lista del portafolio por confirmar'],
- ['Zona','Chapinero',[['En cobertura',20,1],['Fuera de cobertura',0]],20,'Se puede graduar por zona (ej. centro 20 · norte 15 · sur 5) si Nexos lo define'],
+ ${[['Tipo de inmueble','Apartamento<span class="tagx">Falta lista del portafolio</span>',[['Del portafolio',20,1],['Fuera del portafolio',0]],20,'Lista del portafolio por confirmar'],
+ ['Zona','Chapinero<span class="tagx">Ejemplo: falta lista de zonas</span>',[['En cobertura',20,1],['Fuera de cobertura',0]],20,'Se puede graduar por zona (ej. centro 20 · norte 15 · sur 5) si Nexos lo define'],
  ['Intención','Arrendar',[['Vender o arrendar',20,1],['Otra',0]],20],
  ['Teléfono y correo','Los dos',[['Ambos llenos',15,1],['Falta alguno',0]],15],
  ['Plazo','Tres meses o menos',[['Tres meses o menos',15,1],['Más tiempo',0]],15],
@@ -170,7 +178,7 @@ const STEPS=[
 {ph:1,t:'Vinculación: el contrato de corretaje sale lleno',st:'wip',
  who:'El asesor pulsa "Enviar vinculación a firma". No descarga ni llena el documento.',
  crm:'Arma el contrato con los datos de la ficha (nombre, cédula, dirección, matrícula, tipo de inmueble marcado con X) y lo envía por Zoho Sign al asesor, la propietaria y Nexos, en ese orden.',
- s:()=>bar('Oportunidades',oppHead('1 Contacto inicial',`<button class="btn primary pulse">Enviar vinculación a firma</button>`)+
+ s:()=>bar('Oportunidades',oppHead('1 Contacto inicial',`<button class="btn primary pulse">Enviar vinculación a firma</button><span class="tagx">Envío con un clic: en montaje</span>`)+
  `<div class="doc"><h5>ACUERDO DE CORRETAJE INMOBILIARIO</h5>En la ciudad de Bogotá, a los <span class="v">2</span> días del mes de <span class="v">diciembre</span> de 2026 … y de la otra parte <span class="v">CAROLINA RUIZ</span>, identificada con C.C. <span class="v">00.000.000</span>, domiciliada en <span class="v">Bogotá</span>, … para venta ( ), para arrendamiento (<span class="x">X</span>) del inmueble ubicado en <span class="v">Cra 0 # 00‑00 Apto 000</span>, matrícula inmobiliaria No. <span class="v">50C‑0000000</span> …<br><br><b>3. TIPO DE INMUEBLE:</b> Residencial: Casa ( ), Apto (<span class="x">X</span>), Aparta‑estudio ( ) …
  <div class="sign"><div>✍ Asesor<br>pendiente</div><div>✍ Propietaria<br>pendiente</div><div>✍ Nexos<br>pendiente</div></div></div>`)},
 {ph:1,t:'Firmado: el inmueble queda vinculado',st:'wip',
@@ -178,7 +186,7 @@ const STEPS=[
  crm:'Guarda el PDF firmado en la oportunidad, avanza la etapa y recuerda cada 24 horas a quien no ha firmado.',
  s:()=>bar('Oportunidades',oppHead('1 Vinculado')+bp('1 Vinculado')+
  `<div class="cols"><div class="doc" style="font-size:.62rem"><h5>ACUERDO DE CORRETAJE · firmado</h5><div class="sign"><div class="ok">✔ Asesor<br>firmó 9:12</div><div class="ok">✔ Propietaria<br>firmó 10:40</div><div class="ok">✔ Nexos<br>firmó 11:05</div></div></div>
- <div class="list">${it('📄','c-a','Acuerdo firmado.pdf','Adjunto en la oportunidad')}${it('📁','c-g','Carpeta del inmueble','Por montar: conexión WorkDrive')}</div></div>`)},
+ <div class="list">${it('📄','c-a','Acuerdo firmado.pdf','Adjunto en la oportunidad')}${it('📁','c-g','Carpeta del inmueble<span class="tagx">Falta conexión WorkDrive</span>','Se crea sola cuando esté la conexión')}</div></div>`)},
 {ph:2,t:'Filtro jurídico con semáforo',st:'ok',
  who:'El asesor carga el certificado de tradición y marca el semáforo.',
  crm:'Verde: sigue a visita. Amarillo: crea la tarea de subsanación. Rojo: suspende y pide concepto al abogado.',
@@ -206,7 +214,7 @@ const STEPS=[
  who:'El asesor hace la entrega con inventario firmado.',
  crm:'Avanza a "Entregado" e inicia la administración con el mensaje de bienvenida al propietario.',
  s:()=>bar('Oportunidades',oppHead('5 Entregado')+bp('5 Entregado')+
- `<div class="list">${it('✓','c-a','Inventario firmado','Adjunto en la oportunidad')}${it('💬','c-b','Bienvenida a la administración','WhatsApp: en curso · correo: listo')}</div>`)},
+ `<div class="list">${it('✓','c-a','Inventario firmado','Adjunto en la oportunidad')}${it('💬','c-b','Bienvenida a la administración<span class="tagx">WhatsApp en configuración</span>','Correo: listo')}</div>`)},
 {ph:6,t:'Cada mes: ciclo de pago',st:'ok',
  who:'La Directora Administrativa revisa los soportes y cierra el ciclo.',
  crm:'Abre el ciclo del mes, recuerda el pago, crea la tarea de mora si pasa la fecha límite y arma la liquidación (comisión 9 % + IVA).',
@@ -218,13 +226,30 @@ const STEPS=[
  crm:'A 60 días del fin prepara la carta de incremento; si hay terminación, a 30, 20 y 15 días crea las tareas de visita, verificación y acuerdos de entrega.',
  s:()=>bar('Tareas',`<div class="panel"><h4>Tareas automáticas del contrato</h4><div class="list">${it('60','c-b','Preparar carta de incremento del canon','16/11/2027 · Asesor')}${it('30','c-y','Solicitar visita de pre‑entrega','15/12/2027 · si hay terminación')}${it('20','c-y','Visita de verificación','25/12/2027')}${it('15','c-y','Carta de acuerdos y fecha de entrega','30/12/2027')}</div></div>`+toast('<b>Faltan 60 días</b> para el fin del contrato de Apto Chapinero Alto.'))}
 ];
+const N='Nexos',A='Adcom';
+const PEND=[
+ {d:['Formulario y Meta crean el prospecto','Antiduplicados por móvil y correo','Llamada de bienvenida con IA'],f:[['WhatsApp de bienvenida: la línea ya está, se está configurando',A],['Número oficial de WhatsApp para los textos',N]]},
+ {d:['Regla de puntaje del anexo 0.2','Prioridad A, B o C automática','Alerta al asesor'],f:[['Lista de zonas de cobertura (hoy el asesor marca Sí o No a mano)',N],['Si quieren puntos distintos por zona (ej. centro 20, norte 15, sur 5)',N],['Qué tipos de inmueble son del portafolio (hoy suma cualquier tipo)',N]]},
+ {d:['Calificación con causal y fecha obligatorias al descartar','Conversión a Propietario, Inmueble y Oportunidad'],f:[['Prueba con un prospecto real',A]]},
+ {d:['Plantillas de corretaje en Zoho Sign con datos y firmas'],f:[['Envío a firma con un clic desde la oportunidad',A],['Visto bueno de textos y firmantes de cada plantilla',N]]},
+ {d:['Avance de etapa en el blueprint','Recordatorios de firma de Zoho Sign'],f:[['Que el PDF firmado vuelva solo a la oportunidad',A],['Carpeta automática del inmueble: falta crear la conexión con WorkDrive',A]]},
+ {d:['Semáforo verde, amarillo y rojo','Tareas de subsanación y de concepto del abogado'],f:[['Correo o usuario de la asesoría jurídica',N],['Decidir si la IA lee el certificado de tradición',N]]},
+ {d:['Campos de la ficha técnica','Etapas de visita y publicación'],f:[['Qué documentos son obligatorios por operación',N]]},
+ {d:['Ruta B de arriendo con sus etapas','Campos del arrendatario y la póliza'],f:[['Contrato de arrendamiento de vivienda sin datos de terceros',N],['Arrendamiento comercial: ¿uno o dos deudores solidarios?',N]]},
+ {d:['Creación automática del Contrato al firmarse','No se duplica si se guarda otra vez'],f:[['Prueba con una oportunidad real',A]]},
+ {d:['Etapas de entrega e inventario','Correo de bienvenida a la administración'],f:[['WhatsApp de bienvenida',A],['Textos de bienvenida al arrendatario y carta a la administración del edificio',N]]},
+ {d:['Ciclo de pago mensual','Tarea de mora al día siguiente del límite','Botón Cerrar ciclo y liquidación 9 % + IVA'],f:[['Plazo de pago: ¿2 o 5 días hábiles? y fecha de corte',N],['Usuario para la Directora Administrativa',N]]},
+ {d:['Tareas automáticas a 60, 30, 20 y 15 días'],f:[['Cuatro cartas de incremento sin administración (llegaron vacías)',N],['Textos de penalidad por preaviso y de cierre al arrendatario',N]]}
+];
 let i=0,timer=null;
 const $=id=>document.getElementById(id);
 const stLabel={ok:'Ya montado en el CRM',wip:'En curso',need:'Requiere de Nexos'};
 function render(){const s=STEPS[i];
  $('phases').innerHTML=PH.map((p,k)=>`<button class="ph ${k<s.ph?'done':k===s.ph?'on':''}" data-ph="${k}">${p}</button>`).join('');
  $('screen').innerHTML=s.s();
- $('side').innerHTML=`<span class="step-n">Paso ${i+1} de ${STEPS.length} · Fase ${PH[s.ph]}</span><h2>${s.t}</h2><div class="box"><h5>Qué hace la persona</h5><p>${s.who}</p></div><div class="box crm-does"><h5>Qué hace el CRM solo</h5><p>${s.crm}</p></div><span class="st ${s.st}">${stLabel[s.st]}</span>`;
+ $('side').innerHTML=`<span class="step-n">Paso ${i+1} de ${STEPS.length} · Fase ${PH[s.ph]}</span><h2>${s.t}</h2><div class="box"><h5>Qué hace la persona</h5><p>${s.who}</p></div><div class="box crm-does"><h5>Qué hace el CRM solo</h5><p>${s.crm}</p></div>
+ <div class="box done"><h5>✔ Ya montado</h5><ul>${PEND[i].d.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="box miss"><h5>⏳ Falta para completarlo</h5><ul>${PEND[i].f.map(([x,w])=>`<li><span class="who ${w==='Nexos'?'n':'a'}">${w==='Nexos'?'Confirma Nexos':'Monta Adcom'}</span>${x}</li>`).join('')}</ul></div>`;
  $('count').textContent=`${i+1} / ${STEPS.length}`;$('bar').style.width=((i+1)/STEPS.length*100)+'%';
  $('prev').disabled=i===0;$('next').disabled=i===STEPS.length-1;
  document.querySelectorAll('.ph').forEach(b=>b.onclick=()=>{const k=STEPS.findIndex(x=>x.ph==b.dataset.ph);if(k>=0){i=k;stop();render();}});}
