@@ -66,6 +66,7 @@ a{color:inherit;text-decoration:none}
 .item .ic{width:22px;height:22px;flex-shrink:0;border-radius:6px;display:grid;place-items:center;font-size:.7rem;font-weight:800}
 .item b{font-size:.74rem;display:block}
 .item small{color:var(--crm-muted);font-size:.66rem}
+.item.sel{border-color:#0d7a4f;background:#f2fbf6}
 .toast{background:#1d2433;color:#fff;border-radius:10px;padding:10px 12px;font-size:.72rem;display:flex;gap:10px;align-items:flex-start;animation:slidein .5s .4s both}
 @keyframes slidein{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
 .toast b{color:#ffd400}
@@ -145,6 +146,7 @@ const F=(l,v,hl)=>`<div class="f${hl?' hl':''}"><label>${l}</label><div>${v}</di
 const BP1=['1 Contacto inicial','1 Formalización y firma','1 Inmueble recibido','1 Vinculado','2 Sondeo','2 Filtro jurídico','2 Visita agendada','2 Ficha levantada','3 Publicado','3 Documentación completa','3 En negociación','4B Intención de arriendo','4B Estudio y póliza','4B Contrato firmado','4B Arrendado','5 Entrega programada','5 Inventario firmado','5 Entregado'];
 const bp=(cur)=>{const i=BP1.indexOf(cur);return `<div class="panel"><h4>Etapa Nexos (blueprint)</h4><div class="bp">${BP1.map((s,k)=>`<span class="${k<i?'done':k===i?'cur':''}">${s}</span>`).join('')}</div></div>`};
 const it=(ic,cls,t,s)=>`<div class="item"><span class="ic ${cls}">${ic}</span><div><b>${t}</b><small>${s}</small></div></div>`;
+const opts=(title,rows)=>`<div class="panel"><h4>${title} · opciones</h4><div class="list">${rows.map(([l,d,on])=>`<div class="item${on?' sel':''}"><span class="ic ${on?'c-a':'c-g'}">${on?'✓':'○'}</span><div><b>${l}</b><small>${d}</small></div></div>`).join('')}</div></div>`;
 const toast=(t)=>`<div class="toast">🔔<div>${t}</div></div>`;
 const oppHead=(stage,btn)=>head('AP','Arriendo · Apto Chapinero Alto','Oportunidad · Propietaria: Carolina Ruiz (ejemplo) · Asesor: Andrés',`<span class="chip c-a">Prioridad A</span>`,btn);
 
@@ -169,8 +171,25 @@ const STEPS=[
  .map(([v,r,o,p,n])=>`<tr><td><b>${v}</b>${n?`<small>${n}</small>`:''}</td><td>${r}</td><td>${o.map(([t,pt,on])=>`<span class="opt${on?' on':''}">${t} ${pt?'+'+pt:'0'}</span>`).join('')}</td><td class="pts">+${p}</td></tr>`).join('')}
  <tr class="tot"><td colspan="3">Total · A ≥ 70 · B 40‑69 · C &lt; 40</td><td class="pts">90 · A</td></tr></tbody></table></div>
  ${toast('<b>Nuevo prospecto prioridad A</b><br>Carolina Ruiz · Apartamento en Chapinero. Contactar hoy.')}`)},
-{ph:0,t:'El asesor lo califica y lo convierte',st:'ok',
- who:'El asesor la llama, confirma el interés y marca "Calificado". Si lo descarta, el CRM le exige la causal y la fecha de recontacto.',
+{ph:0,t:'El asesor llama y registra el resultado',st:'ok',
+ who:'El asesor llama dentro del tiempo de su prioridad (A: primera hora hábil · B: 4 horas · C: 24 horas) y marca qué pasó en la llamada.',
+ crm:'Según el resultado crea el siguiente paso: si no contestó, programa el siguiente intento (son 3); si pidió recontacto, crea la tarea con la fecha que dio.',
+ s:()=>bar('Prospectos',head('CR','Carolina Ruiz (ejemplo)','Prospecto · Prioridad A · llamar en la primera hora hábil',`<span class="chip c-a">Prioridad A</span>`)+
+ opts('Resultado de la llamada',[['Contactado','Habló con el asesor → pasa a calificación',1],['No contestó','Suma un intento y programa el siguiente'],['Número equivocado','Se revisa el dato o se descarta con causal'],['Pidió recontacto','"Llámeme más tarde" → tarea con la fecha que indicó']])+
+ `<div class="panel"><h4>Si no contesta: tres intentos</h4><div class="list">${it('1','c-b','Primer intento · mismo día','Llamada en el horario que indicó')}${it('2','c-b','Segundo intento · día hábil siguiente','Llamada y WhatsApp en otra franja')}${it('3','c-b','Tercer intento · tercer día hábil','WhatsApp y correo; si no responde queda Ilocalizable')}</div></div>`)},
+{ph:0,t:'Califica al prospecto: cuatro opciones',st:'ok',
+ who:'Con la llamada hecha, el asesor escoge una de las cuatro calificaciones del N‑01. Carolina quedó Calificada.',
+ crm:'Calificado habilita Convertir. En seguimiento crea la tarea de recontacto. Descartado e Ilocalizable no se pueden guardar sin causal y fecha.',
+ s:()=>bar('Prospectos',head('CR','Carolina Ruiz (ejemplo)','Prospecto · Resultado: Contactado',`<span class="chip c-a">Calificado</span>`,`<button class="btn primary pulse">Convertir</button>`)+
+ opts('Calificación',[['Calificado','Tiene necesidad concreta, está en zona y quiere avanzar → pasa a la fase 1',1],['En seguimiento','Hay interés pero el plazo supera tres meses → tarea de recontacto con fecha'],['Descartado','Fuera de zona, tipología no manejada o sin interés → se archiva con causal obligatoria'],['Ilocalizable','No respondió tras los tres intentos → se archiva y se reactiva si escribe']]))},
+{ph:0,t:'Ejemplo de prospecto no calificado',st:'ok',
+ who:'Otro prospecto quiere arrendar una casa en una zona que Nexos no cubre. El asesor lo marca Descartado.',
+ crm:'Exige la causal y la fecha de recontacto antes de guardar. Queda archivado y medible: luego se puede ver cuántos se pierden por cada causal.',
+ s:()=>bar('Prospectos',head('JD','Jorge Díaz (ejemplo)','Prospecto · Puntaje 35 · Resultado: Contactado',`<span class="chip c-r">Descartado</span>`)+
+ `<div class="cols"><div class="panel"><h4>Calificación</h4><div class="fields">${F('Calificación','Descartado',1)}${F('Causal de descarte','Fuera de zona<span class="tagx">Obligatoria</span>',1)}${F('Fecha de recontacto','02/06/2027<span class="tagx">Obligatoria</span>',1)}${F('Nota','Casa en municipio fuera de cobertura')}</div></div>
+ ${opts('Causales de descarte (N‑01)',[['Fuera de zona','La zona no está en la cobertura de Nexos',1],['Tipología no manejada','Tipo de inmueble que Nexos no trabaja'],['Sin interés','No quiere avanzar por ahora']]).replace('<div class="panel">','<div class="panel" style="margin:0">')}</div>`)},
+{ph:0,t:'Calificado: se convierte en un clic',st:'ok',
+ who:'Con Carolina calificada, el asesor pulsa Convertir.',
  crm:'Al convertir crea en un solo paso al Propietario, el Inmueble y la Oportunidad, ya conectados entre sí.',
  s:()=>bar('Prospectos',head('CR','Carolina Ruiz (ejemplo)','Prospecto',`<span class="chip c-a">Calificado</span>`,`<button class="btn primary pulse">Convertir</button>`)+
  `<div class="cols"><div class="panel"><h4>Calificación</h4><div class="fields">${F('Calificación','Calificado',1)}${F('Resultado de la llamada','Interesada, agenda visita',1)}${F('Causal de descarte','—')}${F('Fecha de recontacto','—')}</div></div>
@@ -230,7 +249,10 @@ const N='Nexos',A='Adcom';
 const PEND=[
  {d:['Formulario y Meta crean el prospecto','Antiduplicados por móvil y correo','Llamada de bienvenida con IA'],f:[['WhatsApp de bienvenida: la línea ya está, se está configurando',A],['Número oficial de WhatsApp para los textos',N]]},
  {d:['Regla de puntaje del anexo 0.2','Prioridad A, B o C automática','Alerta al asesor'],f:[['Lista de zonas de cobertura (hoy el asesor marca Sí o No a mano)',N],['Si quieren puntos distintos por zona (ej. centro 20, norte 15, sur 5)',N],['Qué tipos de inmueble son del portafolio (hoy suma cualquier tipo)',N]]},
- {d:['Calificación con causal y fecha obligatorias al descartar','Conversión a Propietario, Inmueble y Oportunidad'],f:[['Prueba con un prospecto real',A]]},
+ {d:['Campo Resultado de la llamada con sus cuatro opciones','Contador de intentos del asesor'],f:[['Tarea automática para el siguiente intento y para el recontacto',A],['WhatsApp del segundo y tercer intento',A]]},
+ {d:['Las cuatro calificaciones del N‑01','Causal y fecha obligatorias al descartar'],f:[['Prueba con un prospecto real',A]]},
+ {d:['Causales de descarte del N‑01','El CRM no deja guardar sin causal'],f:[['¿Quieren agregar causales? (ej. ya lo arrendó o vendió con otro, precio fuera de mercado)',N]]},
+ {d:['Conversión a Propietario, Inmueble y Oportunidad'],f:[['Prueba con un prospecto real',A]]},
  {d:['Plantillas de corretaje en Zoho Sign con datos y firmas'],f:[['Envío a firma con un clic desde la oportunidad',A],['Visto bueno de textos y firmantes de cada plantilla',N]]},
  {d:['Avance de etapa en el blueprint','Recordatorios de firma de Zoho Sign'],f:[['Que el PDF firmado vuelva solo a la oportunidad',A],['Carpeta automática del inmueble: falta crear la conexión con WorkDrive',A]]},
  {d:['Semáforo verde, amarillo y rojo','Tareas de subsanación y de concepto del abogado'],f:[['Correo o usuario de la asesoría jurídica',N],['Decidir si la IA lee el certificado de tradición',N]]},
