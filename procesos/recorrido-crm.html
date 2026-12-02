@@ -73,6 +73,14 @@ a{color:inherit;text-decoration:none}
 .score .num{font-size:2.2rem;font-weight:800;color:var(--crm-blue);line-height:1}
 .bars{display:flex;flex-direction:column;gap:4px;flex:1}
 .bars div{display:flex;justify-content:space-between;font-size:.66rem;border-bottom:1px dashed var(--crm-line);padding-bottom:2px}
+.sc{width:100%;border-collapse:collapse;font-size:.72rem}
+.sc th{text-align:left;font-size:.62rem;color:var(--crm-muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:4px 6px;border-bottom:1px solid var(--crm-line)}
+.sc td{padding:6px;border-bottom:1px solid var(--crm-line);vertical-align:top}
+.sc td small{display:block;color:var(--crm-muted);font-size:.6rem;font-weight:400;margin-top:2px}
+.sc .opt{display:inline-block;font-size:.62rem;border:1px solid var(--crm-line);border-radius:999px;padding:2px 7px;margin:0 4px 3px 0;color:var(--crm-muted)}
+.sc .opt.on{background:#dff3e8;border-color:#0d7a4f;color:#0d7a4f;font-weight:700}
+.sc .pts{font-weight:800;color:var(--crm-blue);white-space:nowrap;text-align:right}
+.sc tr.tot td{border-bottom:0;font-weight:700}
 /* documento */
 .doc{background:#fff;border:1px solid var(--crm-line);border-radius:6px;padding:16px 18px;font-size:.66rem;line-height:1.6;color:#333;box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .doc h5{text-align:center;font-size:.72rem;margin-bottom:8px;color:#111}
@@ -141,10 +149,18 @@ const STEPS=[
  <div class="list">${it('✓','c-a','Sin duplicados','Móvil y correo no existían')}${it('☎','c-b','Llamada IA programada','Se dispara al crear el prospecto')}</div></div>`)},
 {ph:0,t:'El CRM le pone puntaje y prioridad',st:'ok',
  who:'Nada. El asesor solo recibe el aviso.',
- crm:'Suma puntos por perfil (tipo de inmueble, zona, intención, datos completos, plazo, fuente). Con 70 o más es prioridad A y avisa al asesor de inmediato.',
- s:()=>bar('Prospectos',head('CR','Carolina Ruiz (ejemplo)','Prospecto',`<span class="chip c-a">Prioridad A</span>`)+
- `<div class="cols"><div class="panel"><h4>Puntaje del perfil</h4><div class="score"><span class="num">85</span><div class="bars"><div><span>Tipo de inmueble del portafolio</span><b>+20</b></div><div><span>Zona en cobertura</span><b>+20</b></div><div><span>Quiere arrendar</span><b>+20</b></div><div><span>Teléfono y correo</span><b>+15</b></div><div><span>Tres meses o menos</span><b>+15</b></div><div><span>Fuente: formulario</span><b>+0</b></div></div></div><p style="margin-top:8px;font-size:.66rem;color:#6b7385">A ≥ 70 · B 40‑69 · C &lt; 40</p></div>
- ${toast('<b>Nuevo prospecto prioridad A</b><br>Carolina Ruiz · Apartamento en Chapinero. Contactar hoy.')}</div>`)},
+ crm:'Revisa cada respuesta del prospecto contra la regla del anexo 0.2 y suma los puntos. Con 70 o más es prioridad A y avisa al asesor de inmediato. Por confirmar con Nexos: la lista de zonas de cobertura (y si quieren puntos distintos por zona) y qué tipos de inmueble son del portafolio.',
+ s:()=>bar('Prospectos',head('CR','Carolina Ruiz (ejemplo)','Prospecto · Puntaje 90',`<span class="chip c-a">Prioridad A</span>`)+
+ `<div class="panel"><h4>Cómo se calculó el puntaje</h4><table class="sc"><thead><tr><th>Variable</th><th>Respondió</th><th>Opciones y puntos</th><th>Suma</th></tr></thead><tbody>
+ ${[['Tipo de inmueble','Apartamento',[['Del portafolio',20,1],['Fuera del portafolio',0]],20,'Lista del portafolio por confirmar'],
+ ['Zona','Chapinero',[['En cobertura',20,1],['Fuera de cobertura',0]],20,'Se puede graduar por zona (ej. centro 20 · norte 15 · sur 5) si Nexos lo define'],
+ ['Intención','Arrendar',[['Vender o arrendar',20,1],['Otra',0]],20],
+ ['Teléfono y correo','Los dos',[['Ambos llenos',15,1],['Falta alguno',0]],15],
+ ['Plazo','Tres meses o menos',[['Tres meses o menos',15,1],['Más tiempo',0]],15],
+ ['Fuente','Formulario web',[['Referido',10],['Otra fuente',0,1]],0]]
+ .map(([v,r,o,p,n])=>`<tr><td><b>${v}</b>${n?`<small>${n}</small>`:''}</td><td>${r}</td><td>${o.map(([t,pt,on])=>`<span class="opt${on?' on':''}">${t} ${pt?'+'+pt:'0'}</span>`).join('')}</td><td class="pts">+${p}</td></tr>`).join('')}
+ <tr class="tot"><td colspan="3">Total · A ≥ 70 · B 40‑69 · C &lt; 40</td><td class="pts">90 · A</td></tr></tbody></table></div>
+ ${toast('<b>Nuevo prospecto prioridad A</b><br>Carolina Ruiz · Apartamento en Chapinero. Contactar hoy.')}`)},
 {ph:0,t:'El asesor lo califica y lo convierte',st:'ok',
  who:'El asesor la llama, confirma el interés y marca "Calificado". Si lo descarta, el CRM le exige la causal y la fecha de recontacto.',
  crm:'Al convertir crea en un solo paso al Propietario, el Inmueble y la Oportunidad, ya conectados entre sí.',
