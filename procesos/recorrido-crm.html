@@ -199,16 +199,19 @@ const STEPS=[
  <div class="list">${it('👤','c-b','Propietario','Carolina Ruiz')}${it('🏠','c-b','Inmueble','Apto Chapinero Alto')}${it('◆','c-b','Oportunidad','Arriendo · Apto Chapinero Alto')}</div></div>
  <div class="cols"><div class="panel"><h4>Calificación · Jorge Díaz (ejemplo no calificado)</h4><div class="fields">${F('Calificación','Descartado<span class="chip c-r" style="margin-left:6px">Descartado</span>',1)}${F('Causal de descarte','Fuera de zona<span class="tagx">Obligatoria</span>',1)}${F('Nota','Casa en municipio fuera de cobertura')}</div></div>
  ${opts('Causales de descarte (N‑01)',[['Fuera de zona','La zona no está en la cobertura de Nexos',1],['Tipología no manejada','Tipo de inmueble que Nexos no trabaja'],['Sin interés','No quiere avanzar por ahora']]).replace('<div class="panel">','<div class="panel" style="margin:0">')}</div>`)},
-{ph:1,t:'Vinculación: el contrato de corretaje sale lleno',st:'wip',
- who:'El asesor revisa que la ficha esté completa y pulsa "Enviar vinculación a firma". No descarga ni llena el documento.',
- crm:'Si falta un dato obligatorio, no envía y dice cuál falta. Con todo completo, llena el contrato con los datos de la ficha y lo envía por Zoho Sign a cada firmante, en orden.',
+{ph:1,t:'Vinculación: el asesor revisa los datos y envía el corretaje a firma',st:'wip',
+ who:'El documento no se envía solo. El asesor revisa que la ficha esté completa y pulsa "Enviar vinculación a firma". Pulse 1 y 2 para ver cada parte.',
+ crm:'Paso 1: revisa los datos obligatorios; si falta uno, no envía y dice cuál. Paso 2: llena el contrato de Nexos con esos datos y lo envía por Zoho Sign a cada firmante, en orden.',
  s:()=>bar('Oportunidades',oppHead('1 Contacto inicial',`<button class="btn primary pulse">Enviar vinculación a firma</button><span class="tagx">Envío con un clic: en montaje</span>`)+
- `<div class="cols"><div class="zs"><div class="zs-bar"><b>Zoho Sign</b> · Acuerdo de corretaje inmobiliario · vista previa con datos de ejemplo</div><div class="zs-body"><img src="img/corretaje-p1.png" alt="Página 1 del acuerdo de corretaje lleno con datos de ejemplo"><div class="zs-sep">… páginas 2 a 4 …</div><img src="img/corretaje-firmas.png" alt="Hoja de firmas del acuerdo de corretaje"></div><div class="zs-leg"><span class="lg y"></span>Lo llena el CRM <span class="lg g"></span>Firma de cada parte</div></div>
- <div class="panel" style="margin:0"><h4>Obligatorios para enviar a firma</h4><div class="list">${[
-  ['Nombre completo del propietario','Propietario'],['Cédula o NIT','Propietario'],['Ciudad de domicilio','Propietario'],['Correo del propietario (ahí le llega para firmar)','Propietario'],
-  ['Venta o arriendo','Oportunidad'],['Dirección del inmueble','Inmueble'],['Folio de matrícula inmobiliaria','Inmueble'],['Tipo de inmueble (marca la X)','Inmueble'],
-  ['Nombre, cédula y correo del asesor','Usuario del CRM']].map(([t,d])=>it('✓','c-a',t,'Sale de: '+d)).join('')}
-  ${it('○','c-g','Opcionales: CHIP, matrícula de garaje y de depósito','Si están vacíos, sale "No aplica"')}${it('⚙','c-b','Fecha del contrato','La pone el CRM el día del envío')}</div></div></div>`)},
+ `<div class="rsel"><div class="panel"><div class="rbtns"><button class="rbtn on" onclick="pickR(this,'p1')">1 · Revisión de datos</button><button class="rbtn" onclick="pickR(this,'p2')">2 · Documento listo para firma</button></div></div>
+ <div class="rpan" data-k="p1"><div class="cols"><div class="panel" style="margin:0"><h4>Datos obligatorios · todo en orden</h4><div class="list">${[
+  ['Nombre del propietario','Carolina Ruiz','Propietario'],['Cédula o NIT','1.000.000.000','Propietario'],['Ciudad de domicilio','Bogotá','Propietario'],['Correo del propietario','carolina@ejemplo.com','Propietario'],
+  ['Venta o arriendo','Arriendo','Oportunidad'],['Dirección del inmueble','Cra 0 # 00-00 Apto 000','Inmueble'],['Folio de matrícula','50C-0000000','Inmueble'],['Tipo de inmueble','Apartamento','Inmueble'],
+  ['Asesor: nombre, cédula y correo','Andrés Gómez','Usuario del CRM']].map(([t,v,d])=>it('✓','c-a',t+': '+v,'Sale de: '+d)).join('')}</div></div>
+ <div class="list">${it('○','c-g','Opcionales: CHIP, matrícula de garaje y de depósito','Si están vacíos, sale "No aplica"')}${it('⚙','c-b','Fecha del contrato','La pone el CRM el día del envío')}
+ <div class="item" style="border-color:#e0a800;background:#fff8e1"><span class="ic c-r">!</span><div><b>Si falta un dato</b><small>Ejemplo: "No se puede enviar: falta el folio de matrícula del Inmueble". El asesor lo completa y vuelve a pulsar.</small></div></div></div></div></div>
+ <div class="rpan" data-k="p2" hidden><div class="cols"><div class="zs"><div class="zs-bar"><b>Zoho Sign</b> · Acuerdo de corretaje inmobiliario · vista previa con datos de ejemplo</div><div class="zs-body"><img src="img/corretaje-p1.png" alt="Página 1 del acuerdo de corretaje lleno con datos de ejemplo"><div class="zs-sep">… páginas 2 a 4 …</div><img src="img/corretaje-firmas.png" alt="Hoja de firmas del acuerdo de corretaje"></div><div class="zs-leg"><span class="lg y"></span>Lo llena el CRM <span class="lg g"></span>Firma de cada parte</div></div>
+ <div class="panel" style="margin:0"><h4>Orden de firma</h4><div class="list">${it('1','c-b','Asesor','Andrés Gómez · confirma lo que captó')}${it('2','c-b','Propietaria','Carolina Ruiz · le llega al correo')}${it('3','c-b','Nexos','Gerente comercial')}</div></div></div></div></div>`)},
 {ph:1,t:'Firmado: el inmueble queda vinculado',st:'wip',
  who:'Cada parte firma desde su correo o celular.',
  crm:'Guarda el PDF firmado en la oportunidad, avanza la etapa y recuerda cada 24 horas a quien no ha firmado.',
