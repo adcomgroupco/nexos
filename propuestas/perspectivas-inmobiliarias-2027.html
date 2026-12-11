@@ -1718,15 +1718,17 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:24px clamp(20
 
 </style>
 <style>
-.report-layout{display:grid;grid-template-columns:16rem minmax(0,1fr)}
+.report-layout{display:grid;grid-template-columns:clamp(12rem,19vw,16rem) minmax(0,1fr)}
 .report-nav{position:sticky;top:0;align-self:start;max-height:100dvh;overflow:auto;padding:28px 16px;border-right:1px solid var(--line-dark)}
 .report-nav .brand{margin:0 8px 20px}
 .report-nav ul{list-style:none}
 .report-nav a{display:block;padding:8px;color:#ddd;font-size:.82rem}
 .report-nav a:hover,.report-nav a[aria-current="location"]{color:var(--yellow);background:var(--ink-soft)}
 .report-nav a:focus-visible,.report a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.report .hero{display:block;min-height:0;padding-top:clamp(48px,8vw,108px)}
-.report .hero h1{font-size:clamp(2.45rem,6vw,6rem)}
+.report{min-width:0}
+.report .hero{display:block;min-height:0;padding-top:clamp(40px,6vw,88px)}
+.report .hero h1{font-size:clamp(2rem,5.4vw,5.2rem);overflow-wrap:anywhere}
+.report .hero .eyebrow{flex-wrap:wrap;gap:8px 14px}
 .report .hero-stats{margin-top:32px}
 .report .section-dark,.report .section-light{padding-block:clamp(48px,7vw,88px)}
 .report .lesson-head,.report .report-copy{max-width:1040px;margin-inline:auto}
@@ -1760,7 +1762,7 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:24px clamp(20
 .report-nav summary{display:none}
 @media(max-width:760px){
   .report-layout{display:block}
-  .report-nav{z-index:10;background:var(--ink);max-width:100%;width:max-content;max-height:58dvh;border-bottom:1px solid var(--line-dark);padding:8px 16px}
+  .report-nav{z-index:10;background:var(--ink);width:100%;max-height:58dvh;border-bottom:1px solid var(--line-dark);padding:10px 16px}
   .report-nav .brand{display:none}
   .report-nav summary{display:list-item;cursor:pointer;color:var(--yellow)}
   .report-nav .chapter-links{display:none}
