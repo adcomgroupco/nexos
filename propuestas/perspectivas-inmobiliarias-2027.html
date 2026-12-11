@@ -1719,13 +1719,13 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:24px clamp(20
 </style>
 <style>
 .report-layout{display:grid;grid-template-columns:clamp(12rem,19vw,16rem) minmax(0,1fr)}
-.report-nav{position:sticky;top:0;align-self:start;max-height:100dvh;overflow:auto;padding:28px 16px;border-right:1px solid var(--line-dark)}
+.report-nav{grid-area:1 / 1;position:sticky;top:0;align-self:start;max-height:100dvh;overflow:auto;padding:28px 16px;border-right:1px solid var(--line-dark)}
 .report-nav .brand{margin:0 8px 20px}
 .report-nav ul{list-style:none}
 .report-nav a{display:block;padding:8px;color:#ddd;font-size:.82rem}
 .report-nav a:hover,.report-nav a[aria-current="location"]{color:var(--yellow);background:var(--ink-soft)}
 .report-nav a:focus-visible,.report a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.report{min-width:0}
+.report{grid-area:1 / 2;min-width:0}
 .report .hero{display:block;min-height:0;padding-top:clamp(40px,6vw,88px)}
 .report .hero h1{font-size:clamp(2rem,5.4vw,5.2rem);overflow-wrap:anywhere}
 .report .hero .eyebrow{flex-wrap:wrap;gap:8px 14px}
@@ -1776,7 +1776,8 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:24px clamp(20
 @media print{.report-layout{display:block}.report-nav{display:none}.report .section-dark,.report .section-light,.report .hero{background:white;color:black;padding:24px}.report .hero em,.report .eyebrow,.report .hero-stats dd,.report-copy a{color:black}.hero-actions{display:none}}
 </style>
 </head>
-<body class="report-layout">
+<body>
+<div class="report-layout">
 <nav class="report-nav" aria-label="Capítulos del informe">
   <span class="brand">ADCOM</span>
   <details><summary>ADCOM · Capítulos</summary></details>
@@ -2730,6 +2731,7 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:24px clamp(20
 </section>
   <footer><span>Perspectivas inmobiliarias 2027 · Nexos Inmobiliaria</span><span>ADCOM · 2026</span></footer>
 </main>
+</div>
 <script>
   const chapterLinks = document.querySelectorAll('.chapter-links a');
   const mobileMenu = document.querySelector('.report-nav details');
