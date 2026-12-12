@@ -175,6 +175,9 @@ tr.nv-det td{background:var(--gray-50);padding:10px 14px}
 <link rel="stylesheet" href="../assets/css/nexos-v2.css?v=20261211-2">
 <style>
   body.con-shell {
+    --accent: #d8ff3d;
+    --accent-hi: #d8ff3d;
+    --inv-accent: #d8ff3d;
     --black: #141414;
     --white: #fff;
     --gray-50: var(--washi);
@@ -207,9 +210,11 @@ tr.nv-det td{background:var(--gray-50);padding:10px 14px}
   .con-shell .sec-title > span:first-child { background: #141414; }
   .con-shell .sec-note { color: #4a4a46; margin-inline-start: 0; }
   .con-shell .card { background: var(--papel); border-radius: 6px; border-color: var(--piedra); box-shadow: none; }
-  .con-shell .kpi-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,150px),1fr)); }
-  .con-shell .kpi-card { min-width: 0; overflow-wrap: anywhere; }
-  .con-shell .kpi-value { font: 300 clamp(1.55rem,2.4vw,2.2rem)/1.12 var(--font-display); }
+  .con-shell .kpi-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; }
+  .con-shell .kpi-card { min-width: 0; padding: 10px 12px; line-height: 1.3; }
+  .con-shell .kpi-value { font: 300 clamp(1.4rem,2vw,1.9rem)/1.08 var(--font-display); white-space: nowrap; }
+  .con-shell .kpi-label, .con-shell .kpi-sub { margin-block: 0; overflow-wrap: anywhere; }
+  .con-shell .kpi-value + .kpi-sub { margin-top: 4px; }
   .con-shell :is(.kpi-label,.kpi-sub,.last-upd,.fl) { color: #4a4a46; }
   .con-shell .tscroll thead th { background: var(--washi); color: #141414; }
   .con-shell .tscroll tbody tr:nth-child(even):not(.tr-total) td { background: #faf9f6; }
@@ -221,6 +226,7 @@ tr.nv-det td{background:var(--gray-50);padding:10px 14px}
   .con-shell #ld-msg { color: #141414; }
   .con-shell .spinner { border-color: var(--piedra); border-top-color: #141414; }
   @media (max-width:900px) {
+    .con-shell .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
     .con-shell .app-sidebar { position: static; border-inline-end: 0; border-block-end: 1px solid var(--piedra); }
     .con-shell .topbar { top: 0; }
     .con-shell #quick { flex-wrap: wrap; }
@@ -474,7 +480,7 @@ function renderGestion(f){
   tabla('inm-head', 'inm-body', 'Tipo de inmueble · disponible para', r => r.tipo + ' · ' + r.disp.toLowerCase());
 }
 // ── Pauta vs otras fuentes ───────────────────────────────────────────────────
-const FU_COLOR = ['#ffd400','#111111','#0ea5e9','#9ca3af','#a78bfa','#f97316','#16a34a','#e11d48','#64748b','#d4d4d4'];
+const FU_COLOR = ['#d8ff3d','#111111','#0ea5e9','#9ca3af','#a78bfa','#f97316','#16a34a','#e11d48','#64748b','#d4d4d4'];
 function renderFuentes(f){
   const rows = FUE.filter(r => r.d >= f.desde && r.d <= f.hasta);
   const g = {}; rows.forEach(r => add(g[r.fu] = g[r.fu] || Z(), r));
@@ -508,7 +514,7 @@ function renderEvo(f){
   const ln = (label, k, color, dash) => ({ type:'line', label, data: ks.map(x => g[x][k]), borderColor: color, backgroundColor: color, borderDash: dash, tension:.25, yAxisID:'y' });
   if(CH_EVO) CH_EVO.destroy();
   CH_EVO = new Chart(document.getElementById('chart-evo'), { data:{ labels: ks.map(k => mes ? mesLab(k) : fDate(k)), datasets: [
-    { type:'bar', label:'Inversión', data: ks.map(k => Math.round(g[k].inv)), backgroundColor:'rgba(255,212,0,.55)', yAxisID:'y1', order:3 },
+    { type:'bar', label:'Inversión', data: ks.map(k => Math.round(g[k].inv)), backgroundColor:'#d8ff3d', yAxisID:'y1', order:3 },
     {...ln('Leads Meta', 'lm', '#9ca3af'), order:2}, {...ln('Leads CRM', 'lc', '#111'), order:0}, {...ln('Interés confirmado', 'ic', '#16a34a', [4,3]), order:1} ] },
     options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:'index', intersect:false},
       plugins:{ legend:{labels:{boxWidth:10, font:{family:'Poppins', size:11}, color:fg}},
