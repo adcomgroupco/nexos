@@ -59,7 +59,7 @@
 .uf-o:focus-visible{outline:3px solid var(--u-foco);outline-offset:-1px}
 @media (max-width:559px){.uf-pop.uf-hoja.uf-hora{flex-direction:row;justify-content:center;padding:14px 12px calc(14px + env(safe-area-inset-bottom))}.uf-hora .uf-col{max-height:240px;flex:1}}
 
-/* Tema v1: Adcom amarillo + Poppins (compensar, uan, eia, iush, corpas, nexos, huevosoro) */
+
 [data-uf-tema=v1] .uf-trig,[data-uf-tema=v1] .uf-pop{--uf-ink:var(--fg,#050505);--uf-ink2:var(--fg-secondary,#4a4a47);--uf-ink3:var(--fg-muted,#656560);--uf-card:var(--raised,#fcfcfa);
   --uf-line:var(--rule,rgba(5,5,5,.13));--uf-line2:var(--rule,rgba(5,5,5,.1));--uf-hov:var(--ground,#f4f4f1);--uf-acc:var(--yellow,#ffd400);--uf-accsoft:rgba(255,212,0,.3);--uf-onacc:#050505;
   --uf-foco:var(--fg,#050505);--uf-r:var(--radius-sm,8px);--uf-rp:12px;--uf-rc:6px}

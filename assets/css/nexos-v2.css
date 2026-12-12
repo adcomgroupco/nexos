@@ -1,0 +1,100 @@
+/* Adaptación de los componentes de Nexos al kit ADCOM v2. */
+body {
+  --ink: var(--sumi);
+  --ink-soft: var(--papel);
+  --paper: var(--washi);
+  --white: var(--papel);
+  --yellow: var(--lima);
+  --yellow-soft: #eaff9d;
+  --shadow: none;
+  --radius: 6px;
+  --line-dark: var(--piedra);
+  --line-light: var(--piedra);
+  --muted-dark: var(--tinta-secundaria);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", sans-serif;
+}
+h1, h2, h3, h4, .market-stats dd, .hero-stats dd {
+  font-family: "Inter Tight", "Inter", sans-serif;
+}
+body h1, body h2, body h3 { font-weight: 500; }
+.hero, .section-dark, .section-light, .report-nav, .site-header, .masthead, header.top, footer {
+  background: var(--paper);
+  color: var(--ink);
+}
+.site-header, .masthead, header.top, .report-nav { border-color: #d8d6cf; }
+.site-header nav, .site-header nav a.active, .report-nav a,
+.hero-lead, .hero-stats dt, .section-dark .lesson-head p, .mod-head p, .closing p {
+  color: #4a4a46;
+}
+.button, .button-primary, .button-ghost, .header-context,
+.report-nav a:hover, .report-nav a[aria-current="location"] {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+.hero h1 em, .closing h3 em, .eyebrow, .lesson-n, .mod-head .kick, .mod-head .num, .report-nav summary {
+  color: var(--ink);
+}
+.hero h1 em, .closing h3 em {
+  background: linear-gradient(var(--yellow),var(--yellow)) 0 100% / 100% .13em no-repeat;
+}
+.eyebrow span:first-child, .mod-head .kick { border-color: #d8d6cf; }
+.mod-head > .num,
+.mod-head > div > .kick,
+.mod-head > div > h2 {
+  color: #141414;
+  -webkit-text-fill-color: currentColor;
+}
+.mod-head > div > p { color: #4a4a46; }
+.brand-mark, .wordmark > i { display: none; }
+.nexos-adcom-mark { width: 30px; height: 30px; object-fit: contain; flex: 0 0 30px; }
+.report-nav .brand { display: flex; }
+.report-nav .brand img { width: 96px; height: 22px; object-fit: contain; }
+.report-nav a { min-height: 44px; display: flex; align-items: center; border-radius: 4px; }
+.report .hero { background: var(--washi); padding-inline: clamp(20px,5vw,64px); }
+.report .hero-copy, .report .hero-stats, .report .report-copy { min-width: 0; }
+.report section[id] { scroll-margin-block-start: 12px; }
+.report .section-light { background: var(--papel); }
+.report .section-dark { background: var(--washi); }
+.report .lesson-head { border-bottom: 1px solid var(--piedra); padding-bottom: 16px; margin-bottom: 24px; }
+.report .market-chart, .report .market-stats div { background: var(--papel); }
+.hero-copy, .syllabus, .stage > *, .tscroll, .signal-table-wrap { min-width: 0; }
+.syllabus, .stage > aside, .signal-table-wrap { box-shadow: none; }
+.syllabus { background: var(--papel); color: var(--sumi); border: 1px solid var(--piedra); border-radius: 6px; }
+.syllabus a, .syllabus .sy-top, .syllabus .sy-mod h3 span { color: var(--tinta-secundaria); }
+.report-nav, .report .section-light, .report .section-dark { background-image: none; }
+.report .market-stats dt { color: var(--tinta-secundaria); }
+.ad-marca img { object-fit: contain; }
+.app-sidebar-brand { display: flex; align-items: center; gap: 10px; }
+.section-dark .signal-table { background: white; color: #141414; }
+.section-dark .signal-table td b, .section-dark .signal-table td.hl { color: #141414; }
+.section-dark .signal-table th { color: #4a4a46; }
+.section-dark .signal-table td, .section-dark .signal-table th { border-color: #d8d6cf; }
+.hero-stats { background: #d8d6cf; border-color: #d8d6cf; border-radius: 6px; }
+.hero-stats div { background: var(--white); }
+.hero-stats dd { color: var(--ink); font-weight: 300; }
+.report section { --chart-line: #d8d6cf; --chart-panel: #fff; }
+.report .market-stats div, .report .market-chart { border-radius: 6px; }
+.report .market-stats dd { color: var(--ink); background: none; padding: 0; font-weight: 300; }
+.report .market-track i { background: #141414; }
+.report-copy .visual-source { color: #4a4a46; }
+.report-copy .signal-table-wrap { border-color: #d8d6cf; border-radius: 6px; }
+.report .signal-table { background: white; color: #141414; }
+.report .signal-table th, .report .signal-table td { color: #141414; border-color: #d8d6cf; }
+.editorial-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: 12px; }
+.report-copy .editorial-cards { padding: 0; list-style: none; }
+.report-copy .editorial-cards li { margin: 0; padding: 16px; background: white; border: 1px solid #d8d6cf; border-radius: 6px; }
+.editorial-cards strong { display: block; margin-bottom: 4px; }
+.report-copy .editorial-detail { border-top: 1px solid #d8d6cf; padding-top: 10px; }
+.editorial-detail summary { cursor: pointer; font-weight: 500; }
+.editorial-detail > :not(summary) { margin-top: .7em; }
+@media(max-width:760px) {
+  .hero-stats { grid-template-columns: 1fr; }
+  .stage { grid-template-columns: minmax(0,1fr); }
+  header.top { flex-wrap: wrap; }
+  .report section[id] { scroll-margin-block-start: 54px; }
+  .report-nav .brand { display: none; }
+  .report-nav summary { background: var(--yellow); border-radius: 999px; padding: 8px 14px; width: fit-content; }
+}

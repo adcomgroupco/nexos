@@ -1,58 +1,136 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Índice de los documentos y tableros de la cuenta Nexos.">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f7f6f2">
-<title>Nexos · Documentos · Adcom</title>
-<link rel="icon" type="image/png" href="assets/favicon-adcom.png">
-<link rel="apple-touch-icon" href="assets/ds/logos/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/ds/fonts.css">
-<link rel="stylesheet" href="assets/ds/tokens.css">
-<link rel="stylesheet" href="assets/ds/bundle.css">
-<link rel="stylesheet" href="assets/ds/adcom-portal.css">
-<style>
-.p-colophon{margin:var(--space-12,48px) 0 0;padding:var(--space-12,48px) 0;border-top:1px solid var(--piedra-borde,#d9d7cf)}
-.p-colophon dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 32px;margin:0;font-size:15px;color:var(--tinta-secundaria)}
-.p-colophon dt{color:var(--sumi);font-weight:500} .p-colophon dd{margin:0}
-.p-colophon code{font-size:13px;background:var(--papel,#fff);border:1px solid var(--piedra-borde,#d9d7cf);border-radius:4px;padding:1px 6px}
-@media(max-width:600px){.p-colophon dl{grid-template-columns:1fr;gap:2px}.p-colophon dd{margin-bottom:12px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Índice de los documentos de Nexos Inmobiliaria.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F7F6F2">
+  <title>Nexos | Documentos</title>
+  <link rel="stylesheet" href="assets/ds/fonts.css">
+  <link rel="stylesheet" href="assets/css/adcom-portal-xpanzia.css?v=20261130">
+  <style>
+    /* El portal es nativo de v2: solo tokens del sistema, ningún valor suelto. */
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-padding-top:var(--nav-height)}
+    body{margin:0;background:var(--washi);color:var(--sumi)}
+    .ad-nav__links a:hover{color:var(--sumi)}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--papel);padding:1px 6px;border-radius:var(--radius-input)}
+    .pt-colofon dd{margin:0;font-size:17px;line-height:1.5;color:var(--tinta-secundaria)}
+    .pt-cab{margin:0}
+    @media (min-width:901px){.pt-cab{position:sticky;top:calc(var(--nav-height) + var(--space-8))}}
+    .pt-docs .ad-fila__t{font-size:clamp(20px,2.2vw,26px)}
+    .pt-docs .ad-fila .ad-go,.pt-docs .ad-fila .ad-link{justify-self:end}
+    @media (max-width:640px){
+      .pt-docs .ad-fila{grid-template-columns:auto minmax(0,1fr) auto;gap:var(--space-4)}
+      .pt-docs .ad-fila .ad-go,.pt-docs .ad-fila .ad-link{grid-column:auto}
+      .pt-docs .ad-fila .ad-go{padding:0 14px}
+    }
+  </style>
+  <link rel="icon" type="image/png" href="assets/favicon-adcom.png">
+  <link rel="apple-touch-icon" href="assets/ds/logos/apple-touch-icon.png">
 </head>
-<body class="portal ad-root">
-<a class="skip-link" href="#top">Ir a los documentos</a>
-<header class="ad-nav"><div class="ad-nav__in">
-  <a class="p-nav__brand" href="index.html" aria-label="Adcom, inicio"><img src="assets/ds/logos/adcom-mark.png" alt="Adcom"><i>Nexos</i></a>
-  <nav class="ad-nav__links" aria-label="Documentos"><a href="#tableros">Tableros</a><a href="#propuestas">Propuestas</a><a href="#procesos">Procesos</a></nav>
-</div></header>
-<main id="top" class="p-wrap">
-<section class="p-hero">
-  <div>
-    <h1><span class="ad-ln">Documentos de la <span class="ad-line">cuenta</span></span></h1>
-    <p class="lead">Tableros y seguimiento de la pauta de Nexos Inmobiliaria, en un solo lugar.</p>
-    <nav class="p-chips" aria-label="Categorías de documentos"><a class="ad-chip" href="#tableros" role="link" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px">Tableros <b style="font-weight:400;color:var(--txt-suave);font-size:13px">1</b></a><a class="ad-chip" href="#propuestas" role="link" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px">Propuestas <b style="font-weight:400;color:var(--txt-suave);font-size:13px">1</b></a><a class="ad-chip" href="#procesos" role="link" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px">Procesos <b style="font-weight:400;color:var(--txt-suave);font-size:13px">1</b></a></nav>
-  </div>
-</section>
-<section class="p-group" id="tableros"><div class="p-group__in">
-  <div class="p-group__h"><span class="ad-n ad-n--md">1</span><h2>Tableros</h2><p>Seguimiento en vivo de inversión, leads y avance en el embudo comercial.</p></div>
-  <div><ul class="p-list"><li><a class="p-row" href="tableros/tablero-nexos.html"><span><h3>Tablero de pauta</h3></span><span class="p-go">Abrir ›</span></a></li></ul></div></div></section>
-<section class="p-group" id="propuestas"><div class="p-group__in">
-  <div class="p-group__h"><span class="ad-n ad-n--md">2</span><h2>Propuestas</h2><p>Distribución de presupuesto y estrategia de pauta.</p></div>
-  <div><ul class="p-list"><li><a class="p-row" href="propuestas/propuesta-presupuesto.html"><span><h3>Presupuesto nov 2026 a oct 2027</h3></span><span class="p-go">Abrir ›</span></a></li></ul></div></div></section>
-<section class="p-group" id="procesos"><div class="p-group__in">
-  <div class="p-group__h"><span class="ad-n ad-n--md">3</span><h2>Procesos</h2><p>El flujo inmobiliario del N-01 montado en Zoho CRM, fase por fase.</p></div>
-  <div><ul class="p-list"><li><a class="p-row" href="procesos/mapa-procesos-crm.html"><span><h3>Mapa de procesos CRM</h3></span><span class="p-go">Abrir ›</span></a></li></ul></div></div></section>
-<section class="p-colophon"><dl>
-    <dt>Cuenta</dt><dd>Nexos Inmobiliaria, Colombia</dd>
-    <dt>Uso</dt>
-    <dd>Abrir <code>index.html</code> en el navegador, o servir la carpeta con
-    <code>python -m http.server</code></dd>
-    <dt>Alcance</dt>
-    <dd>Documentos internos de la cuenta</dd>
-  </dl></section>
+<body>
+<a class="skip-link" href="#tableros">Ir a los documentos</a>
+
+<header class="ad-nav">
+  <nav class="ad-nav__in" aria-label="Documentos">
+    <a class="ad-marca" href="index.html"><img src="assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Nexos · documentos</i></a>
+    <div class="ad-nav__links"><a href="#tableros">Tableros</a><a href="#propuestas">Propuestas</a><a href="#procesos">Procesos</a></div>
+  </nav>
+</header>
+
+<main>
+  <section class="ad-hero ad-hero--centro" aria-labelledby="titulo">
+    <div class="ad-wrap">
+      <p class="ad-eyebrow">Nexos Inmobiliaria</p>
+      <h1 id="titulo">
+        <span class="ad-ln">Los documentos</span>
+        <span class="ad-ln">de la <span class="ad-hl">cuenta</span>.</span>
+      </h1>
+      <p class="ad-lead">Tableros, propuestas y procesos de Nexos Inmobiliaria, organizados por categoría.</p>
+      <div class="ad-hero__acciones">
+        <a class="ad-btn ad-btn--accent" href="#tableros">Ver los documentos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-sec ad-sec--papel pt-docs" id="tableros" aria-labelledby="t-tableros">
+    <div class="ad-wrap ad-split ad-split--arriba">
+      <header class="ad-sec-cab ad-sec-cab--grande pt-cab">
+        <p class="ad-eyebrow">Un documento · Colombia</p>
+        <h2 id="t-tableros">Tableros</h2>
+        <p class="ad-lead">Seguimiento en vivo de inversión, leads y avance en el embudo comercial.</p>
+      </header>
+      <ol class="ad-filas" aria-label="Tableros">
+        <li><a class="ad-fila" href="tableros/tablero-nexos.html">
+          <span class="ad-n ad-n--md" aria-hidden="true">1</span>
+          <span><span class="ad-fila__k">Tableros</span><span class="ad-fila__t">Tablero de pauta</span></span>
+          <span class="ad-go" aria-hidden="true">Abrir</span>
+        </a></li>
+      </ol>
+    </div>
+  </section>
+  <section class="ad-sec  pt-docs" id="propuestas" aria-labelledby="t-propuestas">
+    <div class="ad-wrap ad-split ad-split--arriba">
+      <header class="ad-sec-cab ad-sec-cab--grande pt-cab">
+        <p class="ad-eyebrow">Un documento · Colombia</p>
+        <h2 id="t-propuestas">Propuestas</h2>
+        <p class="ad-lead">Distribución de presupuesto y estrategia de pauta.</p>
+      </header>
+      <ol class="ad-filas" aria-label="Propuestas">
+        <li><a class="ad-fila" href="propuestas/propuesta-presupuesto.html">
+          <span class="ad-n ad-n--md" aria-hidden="true">1</span>
+          <span><span class="ad-fila__k">Propuestas</span><span class="ad-fila__t">Presupuesto nov 2026 a oct 2027</span></span>
+          <span class="ad-go" aria-hidden="true">Abrir</span>
+        </a></li>
+      </ol>
+    </div>
+  </section>
+  <section class="ad-sec ad-sec--papel pt-docs" id="procesos" aria-labelledby="t-procesos">
+    <div class="ad-wrap ad-split ad-split--arriba">
+      <header class="ad-sec-cab ad-sec-cab--grande pt-cab">
+        <p class="ad-eyebrow">Un documento · Colombia</p>
+        <h2 id="t-procesos">Procesos</h2>
+        <p class="ad-lead">El flujo inmobiliario del N-01 en Zoho CRM, fase por fase.</p>
+      </header>
+      <ol class="ad-filas" aria-label="Procesos">
+        <li><a class="ad-fila" href="procesos/mapa-procesos-crm.html">
+          <span class="ad-n ad-n--md" aria-hidden="true">1</span>
+          <span><span class="ad-fila__k">Procesos</span><span class="ad-fila__t">Mapa de procesos CRM</span></span>
+          <span class="ad-go" aria-hidden="true">Abrir</span>
+        </a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ad-sec" aria-label="Sobre esta biblioteca">
+    <div class="ad-wrap">
+      <dl class="ad-cifras pt-colofon">
+        <div class="ad-stat"><dt class="ad-stat__m">Cuentas</dt><dd>Nexos Inmobiliaria · Colombia</dd></div>
+        <div class="ad-stat"><dt class="ad-stat__m">Uso</dt><dd>Abrir <code>index.html</code> en el navegador, o servir la carpeta con <code>python -m http.server</code></dd></div>
+        <div class="ad-stat"><dt class="ad-stat__m">Alcance</dt><dd>Documentos de la cuenta</dd></div>
+        <div class="ad-stat"><dt class="ad-stat__m">Agregar un documento</dt><dd>Guardarlo en la carpeta de la categoría (<code>tableros/</code>, <code>propuestas/</code> o <code>procesos/</code>) y sumar una fila en su sección de este índice.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ad-sec ad-sec--oscuro ad-cierre" aria-labelledby="t-cierre">
+    <div class="ad-wrap ad-cierre__in">
+      <div>
+        <h2 id="t-cierre">Cada documento parte de la fuente.</h2>
+        <p>Antes de leer una cifra, revisa la ventana y la cuenta que la respalda.</p>
+      </div>
+      <a class="ad-btn ad-btn--accent" href="#titulo">Volver al inicio</a>
+    </div>
+  </section>
 </main>
-<footer class="ad-foot p-foot"><div class="ad-foot__in"><span>Nexos · biblioteca de documentos</span><span>Adcom · Brand Group</span></div></footer>
+
+<footer class="ad-foot">
+  <div class="ad-foot__in">
+    <span>Nexos · Biblioteca de documentos</span>
+    <span>Adcom · Brand Group</span>
+  </div>
+</footer>
 </body>
 </html>
